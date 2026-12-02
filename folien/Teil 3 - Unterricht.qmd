@@ -30,6 +30,14 @@ format:
 knitr::knit_engines$set(typst = function(options) {
   knitr::asis_output(paste0("\n```{.typst-render-cell}\n", paste(options[["code"]], collapse = "\n"), "\n```\n"))
 })
+
+## https://bab.si/zzjt
+
+## https://www.youtube.com/watch?v=YOZmlYgYzG4 27:35 7:26==
+## https://www.youtube.com/watch?v=6Nv9SYhXluI 24.38 3:40
+
+## https://youtu.be/SYn8oJcszmE?t=7696
+## https://www.instagram.com/reels/DeXNwvFoM_-/
 ```
 
 
@@ -96,6 +104,8 @@ knitr::knit_engines$set(typst = function(options) {
 ## Vorwissensaktivierung {{< iconify fa7-solid:dumbbell >}}{.center}
 > Beschreiben Sie in drei Schlagworten oder Stichpunkten, was Ihrer Meinung und Erfahrung nach guten Unterricht ausmacht unter [https://bab.si/biwi-merk-2627](https://bab.si/biwi-merk-2627)
 
+
+# Bildungswissenschaftliche Perspektiven auf Unterricht
 ##
 ### Bildungswissenschaftliche Perspektiven auf Unterricht
 Sehr stark zusammenfassend kann der Blick der Bildungswissenschaften auf »Unterricht« in folgende Phasen/Strömungen/Perspektiven unterteilt werden:
@@ -237,6 +247,265 @@ Sehr stark zusammenfassend kann der Blick der Bildungswissenschaften auf »Unter
     * **Positivistisch:**
     * **Tiefenstrukturen wenig greifbar/heuristisch:** Abstrakte Basisdimensionen erlauben kaum Ableitung konkreter Handlungsimplikationen
     * **Mess- und Kausalitätsprobleme:** Unterrichtsqualität ist schwer zuverlässig zu messen, Designs sind häufig korrelativ [@berliner2002]
+
+:::{.footer}
+:::
+
+# Ansätze mit verschränkten Perspektiven
+## Aeblis Grundformen des Lehrens {.scrollable}
+
+* Hans Aebli [@aebli1983] überführt Piagets Theorie des Lernens als verinnerlichtes Handeln in eine **psychologisch begründete Didaktik** [@oserbaeriswyl2001]
+* Lernen gilt als **Konstruktion**: Wissen entsteht, wenn Lernende selbst mit Gegenständen operieren und dabei Beziehungen herstellen. Die Lehrkraft gestaltet die Lernsituation so, dass dies möglich wird [@oserbaeriswyl2001]
+* **Zwölf Grundformen des Lehrens**, jeweils mit einem psychologischen Teil (z.B. »Zur Psychologie der Begriffsbildung«) und einem didaktischen Teil (z.B. »Begriffe bilden, durcharbeiten und anwenden«) [@aebli1983]
+
+| Teil | Grundformen |
+|:-----|:------------|
+| In fünf Medien lehren | 1 Erzählen und Referieren · 2 Vorzeigen · 3 Anschauen und Beobachten · 4 Mit Schülern lesen · 5 Schreiben – Texte verfassen |
+| Handlung, Operation und Begriff | 6 Einen Handlungsablauf erarbeiten · 7 Eine Operation aufbauen · 8 Einen Begriff bilden |
+| Vier Funktionen im Lernzyklus | 9 Problemlösendes Aufbauen · 10 Durcharbeiten · 11 Üben und Wiederholen · 12 Anwenden |
+
+* **Kritik** durch Oser und Baeriswyl [@oserbaeriswyl2001]:
+    * Werte und ethisch-moralische Aspekte der Inhalte sowie die soziale Interaktion unter den Lernenden bleiben unberücksichtigt
+    * Die Grundformen beschreiben mal Sichtstrukturen, mal mentale Operationen, ohne die Verkettung der Lernschritte zu betonen
+    * Der Fokus liegt auf Wissensaufbau und Wissenstransfer; Lernprozess und innere Aktivität werden nicht klar unterschieden
+
+:::{.footer}
+:::
+
+## Basismodelle nach Oser und Baeriswyl {.scrollable}
+### Choreographien des Lehrens: Sichtstruktur und Basismodell
+
+* Oser und Baeriswyl [@oserbaeriswyl2001] unterscheiden zwei Ebenen des Lehrens und Lernens:
+    * **Sichtstruktur:** das sichtbare Handeln der Lehrkraft und der Lernenden (Methoden, Sozialformen, Medien, Kontext, Lehrstil); eher **frei wählbar** und austauschbar
+    * **Basismodell:** die Verkettung der inneren Lernschritte (mentale Operationen) als »Lernskript«; für alle Lernenden **notwendig**, die Elemente sind weder austauschbar noch weglassbar. Es ist nicht beobachtbar, sondern nur erschließbar
+* Eine **Choreographie** verbindet die Freiheit in der Sichtstruktur mit der Bindung an die Abfolge des Basismodells
+
+::: {style="width: 60%;"}
+
+```{typst}
+//| label: fig-sicht-basismodell
+//| cap: "Sichtstrukturen zweier Lehrkräfte bei gleichem Basismodell (nach Oser und Baeriswyl, 2001, Abb. 46.1)"
+//| classes: lightbox
+#set page(width: auto, height: auto, margin: 6pt, fill: rgb("#F2F4F4"))
+#set text(font: ("Arial", "Arial", "Arial", "Arial"), size: 11pt, fill: rgb("#1f1f33"))
+
+#let rot = rgb("#A51E37")
+#let gold = rgb("#B4A069")
+#let anthrazit = rgb("#32414B")
+#let ink = rot
+#let k = 0.5pt   // 1 Einheit = 0.5pt, Koordinaten in Pixeln der Vorlage
+#let sw = 1.3pt
+#set text(fill: rot)
+
+#let at(x, y, body) = place(top + left, dx: x * k, dy: y * k, body)
+#let lab(x, y, w, h, body, al: left) = at(x, y, box(width: w * k, height: h * k, align(horizon + al, body)))
+
+#let ln(x1, y1, x2, y2, col: ink, th: sw, dash: none) = at(0, 0, line(
+  start: (x1 * k, y1 * k), end: (x2 * k, y2 * k),
+  stroke: (paint: col, thickness: th, dash: dash),
+))
+
+#let head(tx, ty, ux, uy, col) = {
+  let bx = tx - 14 * ux
+  let by = ty - 14 * uy
+  at(0, 0, curve(
+    fill: col, stroke: none,
+    curve.move((tx * k, ty * k)),
+    curve.line(((bx - 6 * uy) * k, (by + 6 * ux) * k)),
+    curve.line(((bx + 6 * uy) * k, (by - 6 * ux) * k)),
+    curve.close(),
+  ))
+}
+
+#let arr(x1, y1, x2, y2, col: ink) = {
+  let dx = x2 - x1
+  let dy = y2 - y1
+  let len = calc.sqrt(dx * dx + dy * dy)
+  let ux = dx / len
+  let uy = dy / len
+  ln(x1, y1, x2 - 14 * ux, y2 - 14 * uy, col: col, th: 1pt)
+  head(x2, y2, ux, uy, col)
+}
+
+// Symbole, jeweils um ihren Mittelpunkt (cx, cy) gezeichnet; s = Skalierung
+#let tri(cx, cy, s: 1, col: ink) = {
+  let w = 64 * s
+  let h = 52 * s
+  at(cx - w / 2, cy - h / 2, polygon(stroke: sw + col, (0pt, h * k), (w * k, h * k), (w * k / 2, 0pt)))
+}
+#let sq(cx, cy, s: 1, col: ink) = {
+  let w = 62 * s
+  let h = 40 * s
+  at(cx - w / 2, cy - h / 2, rect(width: w * k, height: h * k, stroke: sw + col))
+}
+#let bars(cx, cy, s: 1, col: ink) = for i in range(5) {
+  ln(cx - 15 * s, cy - 24 * s + i * 12 * s, cx + 15 * s, cy - 24 * s + i * 12 * s, col: col, th: 2pt)
+}
+#let star(cx, cy, s: 1, col: ink) = for a in (90deg, 30deg, -30deg) {
+  let r = 16 * s
+  ln(cx - r * calc.cos(a), cy - r * calc.sin(a), cx + r * calc.cos(a), cy + r * calc.sin(a), col: col, th: 1.6pt)
+}
+#let pwork(cx, cy, s: 1, col: ink) = {
+  sq(cx - 40 * s, cy, s: s * 0.9, col: col)
+  sq(cx + 40 * s, cy, s: s * 0.9, col: col)
+  ln(cx - 40 * s + 28 * s, cy, cx + 40 * s - 28 * s, cy, col: col)
+}
+#let group(cx, cy, s: 1, col: ink) = {
+  let bw = 40 * s
+  let bh = 26 * s
+  at(cx - 65 * s, cy - 38 * s, rect(width: bw * k, height: bh * k, stroke: sw + col))
+  at(cx + 25 * s, cy - 38 * s, rect(width: bw * k, height: bh * k, stroke: sw + col))
+  at(cx - 65 * s, cy + 12 * s, rect(width: bw * k, height: bh * k, stroke: sw + col))
+  let tw = 44 * s
+  let th = 34 * s
+  at(cx + 21 * s, cy + 8 * s, polygon(stroke: sw + col, (0pt, th * k), (tw * k, th * k), (tw * k / 2, 0pt)))
+  ln(cx - 25 * s, cy - 25 * s, cx + 25 * s, cy - 25 * s, col: col)
+  ln(cx - 25 * s, cy + 25 * s, cx + 21 * s, cy + 25 * s, col: col)
+  ln(cx - 45 * s, cy - 12 * s, cx - 45 * s, cy + 12 * s, col: col)
+  ln(cx + 45 * s, cy - 12 * s, cx + 43 * s, cy + 8 * s, col: col)
+}
+#let rtable(cx, cy, s: 1, col: ink) = {
+  at(cx - 22 * s, cy - 52 * s, circle(radius: 22 * s * k, stroke: sw + col))
+  at(cx - 11 * s, cy - 41 * s, circle(radius: 11 * s * k, stroke: sw + col))
+  ln(cx, cy - 8 * s, cx, cy + 32 * s, col: col)
+  pwork(cx, cy + 32 * s, s: s * 0.85, col: col)
+}
+#let node(cx, cy, n) = {
+  at(cx - 26, cy - 26, circle(radius: 26 * k, stroke: 1.8pt + rot))
+  lab(cx - 30, cy + 34, 60, 30, text(fill: rot, weight: "bold", str(n)), al: center)
+}
+
+#let W = 1462
+#let H = 790
+
+#box(width: W * k, height: H * k)[
+  // Raster
+  #at(0, 0, rect(width: W * k, height: H * k, stroke: 1pt + ink, radius: 6pt))
+  #ln(269, 0, 269, 518)
+  #ln(1210, 0, 1210, 518)
+  #ln(0, 290, W, 290)
+  #ln(0, 518, W, 518)
+
+  // Beschriftungen links
+  #lab(16, 20, 240, 250, [*Sichtstruktur:* mögliche Bedingungen des Lehr-Lern-Prozesses])
+  #lab(16, 300, 240, 210, [#text(fill: rot, weight: "bold")[Basismodell:] notwendige Elemente eines Basis-Lernmusters])
+
+  // Beschriftungen rechts
+  #lab(1224, 10, 232, 100, [Unterrichtsablauf Lehrkraft 1])
+  #lab(1224, 150, 232, 100, [Unterrichtsablauf Lehrkraft 2])
+  #lab(1224, 300, 232, 210, [Lernschritte für beide Lehrkräfte (Kette von Operationen)])
+
+  // Sichtstruktur Lehrkraft 1
+  #tri(362, 57)
+  #sq(536, 57)
+  #bars(703, 57)
+  #sq(876, 57)
+  #bars(1045, 57)
+  #arr(402, 57, 497, 57)
+  #arr(575, 57, 680, 57)
+  #arr(726, 57, 837, 57)
+  #arr(915, 57, 1022, 57)
+
+  // Sichtstruktur Lehrkraft 2
+  #group(350, 200)
+  #rtable(540, 200)
+  #tri(702, 200)
+  #star(818, 200)
+  #bars(932, 200)
+  #tri(1047, 200)
+  #arr(423, 200, 464, 200)
+  #arr(616, 200, 662, 200)
+  #arr(742, 200, 794, 200)
+  #arr(842, 200, 909, 200)
+  #arr(955, 200, 1007, 200)
+
+  // gleiches Ziel
+  #ln(1064, 66, 1104, 112)
+  #ln(1086, 182, 1104, 146)
+  #lab(1110, 98, 96, 60, text(fill: rot, weight: "bold")[gleiches Ziel])
+
+  // Basismodell
+  #ln(362 + 26, 352, 533 - 26, 352, col: rot, th: 1.8pt)
+  #ln(533 + 26, 352, 704 - 26, 352, col: rot, th: 1.8pt)
+  #ln(704 + 26, 352, 875 - 26, 352, col: rot, th: 1.8pt)
+  #ln(875 + 26, 352, 1045 - 26, 352, col: rot, th: 1.8pt)
+  #node(362, 352, 1)
+  #node(533, 352, 2)
+  #node(704, 352, 3)
+  #node(875, 352, 4)
+  #node(1045, 352, 5)
+  #ln(818, 218, 875, 327, col: rot, dash: "dashed")
+  #ln(932, 224, 875, 327, col: rot, dash: "dashed")
+
+  // Legende links
+  #rtable(120, 590, s: 0.65)
+  #lab(215, 556, 480, 70, [Runder Tisch (Diskussion)])
+  #tri(120, 665, s: 0.7)
+  #lab(215, 635, 480, 60, [Erarbeitung, Fragen, entwickelnder Unterricht])
+  #sq(120, 725, s: 0.8)
+  #lab(215, 695, 480, 60, [Präsentation])
+
+  // Legende rechts
+  #group(830, 580, s: 0.65)
+  #lab(925, 550, 520, 60, [Gruppenunterricht])
+  #pwork(830, 645, s: 0.8)
+  #lab(925, 615, 520, 60, [Partnerarbeit])
+  #star(830, 705, s: 1)
+  #lab(925, 675, 520, 60, [Erarbeitung durch Lesen])
+  #bars(830, 755, s: 0.55)
+  #lab(925, 725, 520, 50, [Einzelarbeit])
+]
+```
+
+:::
+
+* Zwei Lehrkräfte können völlig unterschiedliche Sichtstrukturen nutzen und dennoch demselben Basismodell folgen (z.B. Wissenskonstruktion)
+* **Beispiel Basismodell 4b »Begriffsbildung«:** (1) Vorwissen aktivieren, (2) Prototyp erarbeiten, (3) wesentliche Kategorien und Prinzipien analysieren, (4) aktiv mit dem Begriff umgehen, (5) Begriff in anderen Kontexten anwenden
+* **Zwölf Basismodelle** mit unterschiedlichen Lernzielen: Lernen durch Erfahrung und Entdecken (1), Entwicklung als Bildungsziel (2), Problemlösen (3), Wissens- und Begriffsaufbau (4), kontemplatives Lernen (5), Lernstrategien (6), Routinen und Fertigkeiten (7), Motilität (8), soziales Lernen (9), Werteaufbau (10), Hypertext-Lernen (11), Verhandeln lernen (12)
+* **Prävalenz** aus deskriptiver Videostudie mit 90 Schweizer Lehrkräften (3.682 Unterrichtsminuten): Wissens- und Begriffsaufbau (Modell 4) macht 71 % der Stunden aus, Problemlösen weniger als 1 %. Die letzten Elemente (Verallgemeinern, Anwenden in neuen Kontexten) werden häufig ausgelassen
+* **Wirksamkeit:** Fortbildungsstudien (überwiegend Physikunterricht, quasi-experimentell ohne Randomisierung) zeigen, dass Lehrkräfte nach Fortbildung mit Videocoaching basismodellorientierter unterrichten. Die Effekte auf den Lernerfolg sind klein
+    * **Wackermann et al. (2010):** 35 Lehrkräfte (18 fortgebildet, 17 Vergleichsgruppe), Prä-Post. Der Anteil problemlösungsorientierter Unterrichtszeit stieg von 4,5 auf 17,3 %, die Zeit auf Umsetzungsstufe 2 mit d = 0,8. Beim Lernerfolg (einmaliger TIMSS-Test) nur d = 0,2, und Interesse und Motivation änderten sich nur bei fünf besonders theoriekonformen Lehrkräften
+    * **Krumbacher (2016):** 5 vierte Klassen im Sachunterricht (107 vollständige Datensätze), Prä-Post **ohne Kontrollgruppe**: Wissenstest von 5,53 auf 8,56 (d = 0,81). In nur 16 von 25 Doppelstunden wurden alle Schritte der Handlungskette durchgeführt
+* **Einordnung:** Fortbildung, Coaching, Videografie und Freiwilligkeit sind mit der Basismodell-Orientierung konfundiert, die Vergleichsgruppen wurden nicht videografiert.
+
+:::{.footer}
+:::
+
+## Berliner: Gute und effektive Lehre {.scrollable}
+
+* **Effektive Lehrkräfte** sind nach Berliner [-@berliner1987, S. 94] solche, deren Schüler:innen mindestens das Wissen und Können erreichen, das für ihre Gruppe als angemessen gilt. Kurz: Sie bringen die meisten Lernenden dazu, das meiste von dem zu lernen, was sie lernen sollen
+    * Bewusst **weite Definition**: keine starren Grenzwerte wie »eine Standardabweichung über dem Mittel ähnlicher Klassen« (nur 15 % der Lehrkräfte wären effektiv) und keine Forderung nach einem Zusammenhang von sozialer Herkunft und Leistung von null
+* **Gute Lehre** und **effektive Lehre** sind zu unterscheiden [@berliner1987, S. 94]:
+    * *Gute Lehre* beruht auf **Werten und Normen guter Praxis**, unabhängig davon, ob Lernende lernen (z.B. pünktlich beginnen, Wiederholung, Advance Organizer, Höhepunkte betonen, anspruchsvolle Fragen, ein guter Witz)
+    * *Effektive Lehre* setzt voraus, dass klar ist, **welche Ergebnisse** erwartet werden. Ohne gemeinsame Erwartungen ist die Frage nach Effektivität bedeutungslos
+    * Beides schließt sich nicht aus, die Unterscheidung bleibt aber wichtig
+* **Vorsicht** beim Beurteilen von Effektivität [@berliner1987, S. 94--95]:
+    * Leistungstests sind nur **ein Indikator** unter vielen; Schule soll auch Lernfreude, Interesse am Weiterlernen oder regelmäßigen Schulbesuch fördern
+    * Forschung nutzt meist eine **enge Sicht** (standardisierte Leistungstests). Wer Lehrkräfte beurteilt (Beförderung, Verbleib), muss eine breitere Perspektive einnehmen
+* **Kernaussage:** Effektive Lehrkräfte vermitteln ein Curriculum, das zu den vereinbarten Zielen passt. Zentral ist die **Lerngelegenheit** (Opportunity to learn). Ziele, Unterricht und Tests müssen aufeinander abgestimmt sein [@berliner1987, S. 95--97]
+
+:::{.footer}
+:::
+
+## Berliner: Academic Learning Time {.scrollable}
+### Eine einfache Theorie des Unterrichts
+
+* Ein Curriculum ist »vermittelt«, wenn Lernende ausreichend Zeit haben, sich mit Aufgaben zu befassen, die zu den Zielen passen, und dabei **erfolgreich** sind [@berliner1987, S. 97]
+* **Academic Learning Time (ALT):** der Teil der zugewiesenen Zeit, in dem Lernende mit Materialien oder Aktivitäten befasst sind, die zu den verwendeten Leistungsmaßen passen, und in dem sie eine hohe Erfolgsquote erleben [@berliner1987, S. 101]
+
+| Komponente | Bedeutung | Befund bei Berliner |
+|:-----------|:----------|:--------------------|
+| Allocated time | für einen Inhaltsbereich zugewiesene Zeit | enorme Unterschiede zwischen Klassen, z.B. 20 vs. 71 Minuten Mathematik pro Tag |
+| Engaged time | Zeit, in der Lernende tatsächlich bei der Sache sind (Time-on-task) | Klassen liegen zwischen etwa 50 und 90 %, effektive Lehrkräfte bei 75 bis 90 % |
+| Success rate | Anteil erfolgreicher Bearbeitung | hohe Erfolgsquote geht mit besseren Leistungen einher; Misserfolgserfahrung heißt hier Fehler in mehr als 80 % der Zeit |
+| Curriculum alignment | Passung von Unterricht, Zielen und Test | wer anderes unterrichtet, als getestet wird, kann nicht als effektiv erscheinen |
+
+* **Befunde** (Fisher et al. 1978, berichtet in [@berliner1987, S. 102]): In 17 Leistungsbereichen der 2. Klasse sagte eine hohe Erfolgsquote die Leistung in allen 17, Engaged time in 15 und Allocated time in 14 Bereichen positiv voraus. ALT erklärte nach Kontrolle der Eingangsvoraussetzungen je nach Leistungsmaß 1 bis 22 % der Varianz, über alle Inhalte und Klassenstufen im Mittel etwa 10 %
+* **Einfache Theorie:** Unterrichtsmerkmale, die Leistung vorhersagen, wirken, indem sie ALT beeinflussen, also die Lerngelegenheit [@berliner1987, S. 106--108]:
+    * *Tempo*: mehr Stoff, mehr Gelegenheit zum Lernen
+    * *Strukturieren* (Ziele, klare Anweisungen, Zusammenfassungen): weniger Fehler, mehr Engaged time
+    * *Monitoring*: Fehler früh abfangen, Abschweifen durch Präsenz verringern
+* **Grenzen** (von Berliner selbst benannt): Die zwei Vorhersagestudien (25 bzw. 18 Klassen, je etwa fünf Beobachtungen) nennt er klein und nicht gut angelegt. Der Nutzen hoher Erfolgsquoten gilt vermutlich vor allem für jüngere und leistungsschwächere Lernende [@berliner1987, S. 100, 103]
 
 :::{.footer}
 :::
@@ -459,17 +728,17 @@ Die links dargestellten Mediationszusammenhänge (Basisdimensionen als {{< gloss
 :::
 
 ::: {.column width="70%"}
-Moderne empirische Unterrichtsqualitätsforschung geht davon aus, dass Unterrichtsqualität nicht nur einseitig von Lehrkräften bestimmt wird, sondern dass sie ein reziprokes Produkt von Schüler:innen- und Lehrkäftehandlungen sowie von Kontextbedingungen ist [@vieluf2020]. Demnach müssten zum einen vergleichsweise stabile Lehrer:innemerkmale wie fachdidaktisches und pädagogisches Wissen Unterrichtsqualität beeinflussen, zum anderen aber auch die Unterrichtsqualität in eienr Klasse bei verschiedenen Lehrkräften ähnlicher sein, als die Unterrichtsqualität in verschiedenen Klassen bei unterschiedlichen Lehrkräften.
+Moderne empirische Unterrichtsqualitätsforschung geht davon aus, dass Unterrichtsqualität nicht nur einseitig von Lehrkräften bestimmt wird, sondern dass sie ein reziprokes Produkt von Schüler:innen- und Lehrkäftehandlungen sowie von Kontextbedingungen ist [@vieluf2020]. Demnach müssten zum einen vergleichsweise stabile Lehrer:innemerkmale wie fachdidaktisches und pädagogisches Wissen Unterrichtsqualität beeinflussen, zum anderen aber auch die Unterrichtsqualität in einer Klasse bei verschiedenen Lehrkräften ähnlicher sein, als die Unterrichtsqualität in verschiedenen Klassen bei unterschiedlichen Lehrkräften.
 :::
 :::
 
-## Die drei Basisdimensionen
+## Die drei Basisdimensionen {.center}
 ### Schüler- und Lehrer:innenreprozität einschätzen
 > Korrelation von Unterrichtsqualität und Pädagogischem/Psychologischem Wissen: Nehmen Sie auf der App [Wie hängt Lehrkräftewissen mit Uqual zusammen? {{< iconify iconamoon:link-external-bold >}}](../apps/Teil%203%20-%20Unterricht/lehrkraeftewissen-uqual-studis.html) eine Einschätzung vor
 
-
+## Die drei Basisdimensionen {.center}
+### Schüler- und Lehrer:innenreprozität einschätzen
 > Korrelation von Unterrichtsqualität bei gleichen Klassen und unterschiedlichen/gleichen Lehrkräften: Nehmen Sie auf der App [Wo steckt die Uqual? {{< iconify iconamoon:link-external-bold >}}](../apps/Teil%203%20-%20Unterricht/wo-steckt-die-uqual.html) eine Einschätzung vor.
-
 
 
 

@@ -2,9 +2,9 @@
 #| include: false
 library(exams)
 
-# Richtige Werte (Fauth et al., 2020, Studie 1) -- bitte prüfen/anpassen
-r_gleich <- 0.60
-r_neu    <- 0.30
+# Richtige Werte (Fauth et al., 2020, Studie 1, Tabelle 2, Classroom Management, Klasse 6 -> 7)
+r_gleich <- 0.82
+r_neu    <- 0.40
 
 # Antwortoptionen: richtiges Paar + Distraktoren (r_gleich >= r_neu, wie in der App)
 fmt <- function(x) format(x, nsmall = 2, decimal.mark = ",")

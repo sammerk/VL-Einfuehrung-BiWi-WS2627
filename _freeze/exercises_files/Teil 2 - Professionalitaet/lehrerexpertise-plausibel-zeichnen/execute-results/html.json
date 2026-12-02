@@ -1,0 +1,17 @@
+{
+  "hash": "f0367faff9ecbcf0ef8f266bd4334f83",
+  "result": {
+    "engine": "knitr",
+    "markdown": "\n::: {.cell}\n\n:::\n\n\nQuestion\n========\nExpert:innen (erfahrene, sehr gute Lehrkräfte) und Anfänger:innen (Lehrkräfte im ersten Berufsjahr) sehen eine Folge von elf Aufgaben, die entweder in fachdidaktisch sinnvoller Reihenfolge oder in zufälliger Reihenfolge angeordnet sind. Anschließend erinnern sie möglichst viele Aufgaben. Zeichnen Sie in die folgenden vier Felder Daten für jeweils 20 Personen pro Gruppe und Anordnung. Wählen Sie als Darstellungsart ein Histogramm oder einen Dotplot (siehe folgende Beispielabbildung).\n\n![](lehrerexpertise-plausibel-zeichnen_files/figure-html/beispiel-1.png){width=100%}\n\n---\n\n\n```\nWarning: No shared levels found between `names(values)` of the manual scale and the\ndata's fill values.\n```\n\n![](lehrerexpertise-plausibel-zeichnen_files/figure-html/vorlage-1.png){width=100%}\n\nSolution\n========\nDie Expertiseforschung (Berliner, 1992) legt nahe, dass Expert:innen Unterrichtsereignisse besser erinnern, wenn sie in einer sinnvollen Struktur vorliegen, weil sie auf gespeicherte Schemata typischer Unterrichtsereignisse zurückgreifen können. Bei zufälliger Anordnung fehlt dieser Vorteil weitgehend, und Anfänger:innen profitieren von der Struktur kaum, weil sie die Muster nicht besitzen.\n\nDie folgende Abbildung zeigt ein mögliches Muster (simuliert, nicht aus einer echten Studie).\n\n![](lehrerexpertise-plausibel-zeichnen_files/figure-html/muster-1.png){width=100%}\n\nMeta-information\n================\nexname: Plausible Befunde zur Lehrer:innenexpertise zeichnen\nextype: string\nexsolution: muster\n",
+    "supporting": [
+      "lehrerexpertise-plausibel-zeichnen_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

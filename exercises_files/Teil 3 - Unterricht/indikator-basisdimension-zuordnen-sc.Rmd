@@ -1,0 +1,110 @@
+```{r sampling}
+#| include: false
+library(exams)
+
+# Indikatoren wörtlich aus dem Beobachtungsmanual zum Unterrichtsfeedbackbogen
+# Tiefenstrukturen (Fauth, Herbein & Maier, Version 01.05.2022); Merkmal = Item des Manuals
+ka <- "Kognitive Aktivierung"
+ku <- "Konstruktive Unterstützung"
+kf <- "Strukturierte Klassenführung"
+
+indikatoren <- data.frame(
+  dimension = rep(c(ka, ku, kf), each = 8),
+  polaritaet = rep(rep(c("Positivindikator", "Negativindikator"), each = 4), times = 3),
+  merkmal = c(
+    # Kognitive Aktivierung, positiv
+    "Verständnisorientierung", "Ermittlung Denkweisen", "Herausforderung", "Engagement der SuS",
+    # Kognitive Aktivierung, negativ
+    "Verständnisorientierung", "Ermittlung Denkweisen", "Herausforderung", "Engagement der SuS",
+    # Konstruktive Unterstützung, positiv
+    "Qualität des Feedbacks", "Unterstützung", "Wertschätzung & Respekt", "Klassenklima",
+    # Konstruktive Unterstützung, negativ
+    "Qualität des Feedbacks", "Qualität des Feedbacks", "Wertschätzung & Respekt", "Klassenklima",
+    # Strukturierte Klassenführung, positiv
+    "Störungen durch SuS", "Monitoring", "Zeitnutzung", "Zeitnutzung",
+    # Strukturierte Klassenführung, negativ
+    "Störungen durch SuS", "Monitoring", "Zeitnutzung", "Zeitnutzung"
+  ),
+  text = c(
+    # Kognitive Aktivierung, positiv
+    "Der Bezug zu den zentralen Inhalten wird im Verlauf der Stunde immer wieder hergestellt.",
+    "Die Lehrkraft fragt nach, wie Schülerinnen und Schüler zu ihren Vorstellungen oder Antworten gekommen sind.",
+    "Die Lehrkraft konfrontiert die Schülerinnen und Schüler mit widersprüchlichen Sachverhalten.",
+    "Die Schülerinnen und Schüler beteiligen sich auch mit längeren Beiträgen (nicht nur kurze Antworten auf Fragen der Lehrkraft) aktiv am Unterricht.",
+    # Kognitive Aktivierung, negativ
+    "Es gibt lange Unterrichtsphasen, die nicht auf das jeweilige Lernziel ausgerichtet sind.",
+    "Die Lehrkraft steigt direkt in das Thema ein, ohne das Vorwissen der Schülerinnen und Schüler zu berücksichtigen.",
+    "Trotz herausfordernder Fragestellungen versucht die Lehrkraft durch kleinschrittiges Vorgehen bei der Bearbeitung, die Schülerinnen und Schüler zu einer bestimmten Antwort zu bringen.",
+    "Die Schülerinnen und Schüler geben kurze, oberflächliche Antworten.",
+    # Konstruktive Unterstützung, positiv
+    "Die Lehrkraft fokussiert in ihren Rückmeldungen und Kommentaren auf den Prozess der Aufgabenlösung.",
+    "Die Lehrkraft bietet Hilfen bei sprachlichen Barrieren an.",
+    "Die Lehrkraft nimmt die Gefühle und außerschulischen/nicht fachlichen Probleme der Schülerinnen und Schüler ernst.",
+    "Die Schülerinnen und Schüler helfen und unterstützen sich gegenseitig.",
+    # Konstruktive Unterstützung, negativ
+    "Das Feedback der Lehrkraft beschränkt sich auf reine Instruktionen, die den Schülerinnen und Schülern den korrekten Lösungsweg aufzeigen.",
+    "Situationen, in denen Feedback notwendig wäre, werden nicht genutzt.",
+    "Die Lehrkraft macht sarkastische oder zynische Bemerkungen.",
+    "Die Schülerinnen und Schüler gehen respektlos miteinander um (z. B. Hänseleien, provozierendes Verhalten, Beschimpfungen, Auslachen).",
+    # Strukturierte Klassenführung, positiv
+    "Die Schülerinnen und Schüler halten sich an Regeln und bestehende Rituale.",
+    "Die Lehrkraft kehrt den Schülerinnen und Schülern nur selten den Rücken zu und richtet ihren Blick meist zur Klasse.",
+    "Die Unterrichtsstunde beginnt und endet pünktlich.",
+    "Zwischen einzelnen Unterrichtsphasen oder Arbeitsaufträgen kommt es nicht zu unnötigen Warte- oder Leerzeiten.",
+    # Strukturierte Klassenführung, negativ
+    "Es gelingt der Lehrkraft nicht oder nur schwer, für Ruhe und Ordnung zu sorgen.",
+    "Die Lehrkraft bemerkt einzelne Schülermeldungen oft nicht oder erst spät.",
+    "Zu Beginn neuer Arbeitsphasen dauert es lange, bis die Schülerinnen und Schüler zur Ruhe kommen und mit der Arbeit beginnen.",
+    "Die Lehrkraft scheint unvorbereitet zu sein (hat z. B. Materialien nicht griffbereit, ist unsicher im Ablauf der Unterrichtsstunde)."
+  ),
+  stringsAsFactors = FALSE
+)
+stopifnot(nrow(indikatoren) == 24, all(lengths(indikatoren) == 24))
+
+optionen <- c(ka, ku, kf)
+
+# Feste Zufallsreihenfolge (über alle Kopien gleich); Kopie k zeigt Indikator k, sodass
+# bis zu 24 Kopien verschiedene Indikatoren erhalten. Zufall nur beim direkten Knit.
+alter_seed <- if (exists(".Random.seed", globalenv())) get(".Random.seed", globalenv())
+set.seed(6148)
+reihenfolge <- sample(nrow(indikatoren))
+if (is.null(alter_seed)) rm(".Random.seed", envir = globalenv()) else assign(".Random.seed", alter_seed, globalenv())
+
+iter <- exams::match_exams_iteration()
+k <- if (is.null(iter)) sample(nrow(indikatoren), 1) else ((iter - 1) %% nrow(indikatoren)) + 1
+wahl <- indikatoren[reihenfolge[k], ]
+
+loesung <- optionen == wahl$dimension
+bedeutung <- if (wahl$polaritaet == "Positivindikator") {
+  "beschreibt beobachtbares Verhalten, das auf eine hohe Ausprägung des Merkmals hinweist"
+} else {
+  "beschreibt beobachtbares Verhalten, das auf eine niedrige Ausprägung des Merkmals hinweist"
+}
+```
+
+Question
+========
+Im Beobachtungsmanual zum Unterrichtsfeedbackbogen Tiefenstrukturen (Fauth et al., 2022) sind jedem Merkmal von Unterrichtsqualität beobachtbare Verhaltensweisen zugeordnet: Positivindikatoren weisen auf eine hohe, Negativindikatoren auf eine niedrige Ausprägung des Merkmals hin.
+
+Welcher Basisdimension von Unterrichtsqualität ist der folgende **`r wahl$polaritaet`** zuzuordnen?
+
+> `r wahl$text`
+
+```{r questionlist, echo = FALSE, results = "asis"}
+answerlist(optionen, markup = "markdown")
+```
+
+Solution
+========
+Der Indikator gehört zum Merkmal „`r wahl$merkmal`“ und damit zur Basisdimension *`r wahl$dimension`*. Als `r wahl$polaritaet` `r bedeutung`.
+
+```{r solutionlist, echo = FALSE, results = "asis"}
+answerlist(ifelse(loesung, "Richtig.", "Falsch."), markup = "markdown")
+```
+
+Meta-information
+================
+exname: Indikatoren den Basisdimensionen zuordnen
+extype: schoice
+exsolution: `r mchoice2string(loesung)`
+exshuffle: TRUE
