@@ -1,0 +1,106 @@
+```{r setup, echo = FALSE, results = "hide"}
+library(exams)
+library(ggplot2)
+library(bayestestR)
+
+# Simulierte Erwartungswerte: Anteil erinnerter Aufgaben (von 11) je Gruppe und Anordnung.
+# pes = Experten, fachdidaktisch strukturiert; pns = Anfänger, strukturiert;
+# per = Experten, zufällig; pnr = Anfänger, zufällig
+# plausibel = entspricht der Expertiseforschung (Berliner, 1992)
+pool <- data.frame(
+  pes = c(0.80, 0.75, 0.70, 0.50, 0.40, 0.45),
+  pns = c(0.45, 0.40, 0.50, 0.60, 0.45, 0.75),
+  per = c(0.40, 0.45, 0.40, 0.50, 0.75, 0.42),
+  pnr = c(0.42, 0.38, 0.42, 0.30, 0.40, 0.40),
+  plausibel = c(TRUE, TRUE, TRUE, FALSE, FALSE, FALSE),
+  begruendung = c(
+    "Experten profitieren von der strukturierten Reihenfolge, Anfänger kaum.",
+    "Experten profitieren von der strukturierten Reihenfolge, Anfänger kaum.",
+    "Experten erinnern in strukturierter Reihenfolge mehr als Anfänger, und beide Gruppen unterscheiden sich in zufälliger Reihenfolge kaum.",
+    "Anfänger profitieren stärker von der Struktur als Experten, die Experten zeigen keinen Vorteil durch die Struktur.",
+    "Experten erinnern in zufälliger Reihenfolge mehr als in strukturierter, was dem Befund widerspricht.",
+    "Anfänger erinnern in strukturierter Reihenfolge mehr als Experten, was dem Befund widerspricht."
+  )
+)
+
+# Pro Kopie zwei plausible und zwei unplausible Abbildungen
+ziehen <- c(sample(which(pool$plausibel), 2), sample(which(!pool$plausibel), 2))
+auswahl <- pool[sample(ziehen), ]
+
+# Abbildung wird direkt aus den Erwartungswerten erzeugt, nicht als Datei gespeichert.
+# distribution_binomial() liefert nahezu perfekte Verteilungen ohne Zufallsziehung.
+abbildung <- function(zeile, n = 20) {
+  zellen <- data.frame(
+    gruppe = c("Experten", "Anfänger", "Experten", "Anfänger"),
+    reihenfolge = c("fachdidaktisch strukturiert", "fachdidaktisch strukturiert", "zufällig", "zufällig"),
+    p = c(zeile$pes, zeile$pns, zeile$per, zeile$pnr)
+  )
+  d <- do.call(rbind, lapply(seq_len(nrow(zellen)), function(i) {
+    data.frame(
+      gruppe = factor(zellen$gruppe[i], levels = c("Experten", "Anfänger")),
+      reihenfolge = factor(zellen$reihenfolge[i], levels = c("fachdidaktisch strukturiert", "zufällig")),
+      richtig = distribution_binomial(n, size = 11, prob = zellen$p[i])
+    )
+  }))
+  ggplot(d, aes(richtig, fill = gruppe)) +
+    geom_dotplot(binwidth = 1, stackgroups = TRUE, binpositions = "all",
+                 method = "histodot", dotsize = 0.6, colour = "white") +
+    facet_grid(gruppe ~ reihenfolge, switch = "y", axes = "all", axis.labels = "all") +
+    scale_fill_manual(values = c("Experten" = "#A51E37", "Anfänger" = "#B4A069")) +
+    scale_x_continuous(limits = c(-0.5, 11.5), breaks = seq(0, 11, by = 1)) +
+    scale_y_continuous("Anzahl von Personen", limits = c(0, 1.7), breaks = NULL) +
+    labs(x = "Erinnerte Aufgaben (von 11)", fill = NULL) +
+    theme_minimal(base_size = 12) +
+    theme(
+      text = element_text(colour = "#32414B"),
+      panel.grid = element_blank(),
+      axis.line = element_line(colour = "#32414B"),
+      axis.text.x = element_text(size = 9),
+      strip.text = element_text(face = "bold", colour = "#32414B"),
+      panel.spacing = unit(0.6, "lines"),
+      plot.margin = margin(4, 8, 4, 4),
+      legend.position = "none"
+    )
+}
+
+antworten <- paste("Abbildung", seq_len(nrow(auswahl)))
+ex_solution <- auswahl$plausibel
+```
+
+Question
+========
+Expert:innen (erfahrene Lehrkräfte) und Anfänger:innen (Lehrkräfte im ersten Berufsjahr) sehen eine Folge von elf Aufgaben, die entweder in fachdidaktisch sinnvoller Reihenfolge oder in zufälliger Reihenfolge angeordnet sind. Anschließend erinnern sie möglichst viele Aufgaben. Die folgenden vier Abbildungen zeigen **simulierte** Ergebnisse für jeweils 20 Personen pro Gruppe und Anordnung. Jeder Punkt steht für eine Person. Die Abbildungen sind nicht aus einer echten Studie übernommen.
+
+Welche Abbildungen sind entlang der Befunde der Expertiseforschung plausibel? Kreuzen Sie alle zutreffenden an.
+
+```{r figures, echo = FALSE, results = "asis", fig.width = 7, fig.height = 5, out.width = "100%"}
+for (i in seq_len(nrow(auswahl))) {
+  cat(sprintf("**Abbildung %d**\n\n", i))
+  print(abbildung(auswahl[i, ]))
+  cat("\n\n---\n\n")
+}
+```
+
+```{r questionlist, echo = FALSE, results = "asis"}
+answerlist(antworten, markup = "markdown")
+```
+
+Solution
+========
+Die Expertiseforschung (Berliner, 1992) legt nahe, dass Expert:innen Unterrichtsereignisse besser erinnern, wenn sie in einer sinnvollen Struktur vorliegen, weil sie auf gespeicherte Schemata typischer Unterrichtsereignisse zurückgreifen können. Bei zufälliger Anordnung fehlt dieser Vorteil weitgehend, und Anfänger:innen profitieren von der Struktur kaum, weil sie die Muster nicht besitzen.
+
+```{r solutionlist, echo = FALSE, results = "asis"}
+erklaerung <- ifelse(
+  auswahl$plausibel,
+  paste("Plausibel:", auswahl$begruendung),
+  paste("Nicht plausibel:", auswahl$begruendung)
+)
+answerlist(paste0("Abbildung ", seq_len(nrow(auswahl)), ": ", erklaerung), markup = "markdown")
+```
+
+Meta-information
+================
+exname: Plausible Befunde zur Lehrer:innenexpertise
+extype: mchoice
+exsolution: `r mchoice2string(ex_solution)`
+exshuffle: TRUE

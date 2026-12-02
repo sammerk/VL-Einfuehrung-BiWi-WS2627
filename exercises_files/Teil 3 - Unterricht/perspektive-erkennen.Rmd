@@ -45,7 +45,7 @@ beispiele <- list(
 )
 
 iter <- exams::match_exams_iteration()
-nth <- if (is.null(iter)) sample(seq_along(beispiele), 1) else iter
+nth <- if (is.null(iter)) sample(seq_along(beispiele), 1) else ((iter - 1) %% length(beispiele)) + 1
 ```
 
 

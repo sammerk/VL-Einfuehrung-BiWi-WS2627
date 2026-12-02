@@ -1,0 +1,17 @@
+{
+  "hash": "015ad20e14a27f50b033ca83ab43bc26",
+  "result": {
+    "engine": "knitr",
+    "markdown": "\n::: {.cell}\n\n:::\n\n\nQuestion\n========\nIn einem Experiment wurden erfahrenen Mathematiklehrer:innen und Anfänger:innen randomisierten eines von zwei Arbeitsblättern gezeigt: Beide Arbeitsblätter enthielten die gleichen Aufgaben, eines jedoch in fachdidaktisch strukturierter Reihenfolge, das andere in zufälliger Reihenfolge. Die Lehrer:innen sollten sich die Aufgaben einprägen und anschließend wiedergeben. Welche der folgenden Abbildungen sind entlang der Befunde der Expertiseforschung plausibel? Kreuzen Sie alle zutreffenden an.\n\n**Abbildung 1**\n\n![](../../images/berlin-szene-plausibel.png){width=70%}\n\n**Abbildung 2**\n\n![](../../images/berlin-details-unplausibel.png){width=70%}\n\n**Abbildung 3**\n\n![](../../images/berlin-zufall-unplausibel.png){width=70%}\n\n**Abbildung 4**\n\n![](../../images/berlin-details-plausibel.png){width=70%}\n\nWelche Abbildungen sind entlang der Befunde der Expertiseforschung plausibel? Kreuzen Sie alle zutreffenden an.\n\n\\begin{answerlist}\n  \\item Abbildung 1\n  \\item Abbildung 2\n  \\item Abbildung 3\n  \\item Abbildung 4\n\\end{answerlist}\n\nSolution\n========\nDie Befunde von Berliner und Mitarbeitern lassen sich so zusammenfassen: Experten erinnern typische Unterrichtsszenen besser als Anfänger, weil sie über Schemata typischer Unterrichtsereignisse verfügen. Bei isolierten demografischen Schülerdetails schneiden Experten dagegen nicht besser ab, eher schlechter. Bei zufällig zusammengestellten Szenen, denen keine typische Struktur zugrunde liegt, ist kein Expertenvorteil zu erwarten.\n\n\\begin{answerlist}\n  \\item Plausibel: Das Muster entspricht dem jeweiligen Befund. ( berlin-szene-plausibel.png )\n  \\item Nicht plausibel: Das Muster widerspricht dem jeweiligen Befund. ( berlin-details-unplausibel.png )\n  \\item Nicht plausibel: Das Muster widerspricht dem jeweiligen Befund. ( berlin-zufall-unplausibel.png )\n  \\item Plausibel: Das Muster entspricht dem jeweiligen Befund. ( berlin-details-plausibel.png )\n\\end{answerlist}\n\nMeta-information\n================\nexname: Plausible Befunde zur Lehrer:innenexpertise\nextype: mchoice\nexsolution: 1001\nexshuffle: TRUE\n",
+    "supporting": [
+      "lehrerexpertise-abbildungen-plausibel-mc_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

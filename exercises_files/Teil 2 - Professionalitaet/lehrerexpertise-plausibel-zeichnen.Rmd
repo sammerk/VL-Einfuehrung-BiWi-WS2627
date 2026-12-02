@@ -1,0 +1,113 @@
+```{r setup, echo = FALSE, results = "hide"}
+library(exams)
+library(ggplot2)
+library(bayestestR)
+
+gruppen <- c("Experten", "Anfänger")
+ordnungen <- c("fachdidaktisch strukturiert", "zufällig")
+
+# Gemeinsames Layout für Vorlage und Musterlösung: vier Felder, y = absolute Häufigkeit 0 bis 9
+basis <- function(daten) {
+  ggplot(daten) +
+    facet_grid(gruppe ~ reihenfolge, switch = "y", axes = "all", axis.labels = "all") +
+    scale_x_continuous("Erinnerte Aufgaben (von 11)", limits = c(-0.5, 11.5), breaks = 0:11) +
+    scale_y_continuous("Anzahl von Personen", limits = c(0, 9), breaks = 0:9,
+                       minor_breaks = NULL) +
+    scale_fill_manual(values = c("Experten" = "#A51E37", "Anfänger" = "#B4A069")) +
+    theme_minimal(base_size = 12) +
+    theme(
+      text = element_text(colour = "#32414B"),
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor.x = element_blank(),
+      panel.grid.major.y = element_line(colour = "grey70"),
+      panel.grid.minor.y = element_line(colour = "grey90"),
+      axis.line = element_line(colour = "#32414B"),
+      axis.text = element_text(size = 9),
+      strip.text = element_text(face = "bold", colour = "#32414B"),
+      panel.spacing = unit(0.6, "lines"),
+      legend.position = "none"
+    )
+}
+
+felder <- expand.grid(
+  gruppe = factor(gruppen, levels = gruppen),
+  reihenfolge = factor(ordnungen, levels = ordnungen)
+)
+
+# Musterlösung: erwartete Anteile erinnerter Aufgaben (Berliner, 1992), n = 20 pro Feld.
+# Nur Experten erinnern bei fachdidaktisch sinnvoller Reihenfolge deutlich mehr.
+anteile <- c(0.80, 0.45, 0.40, 0.42)
+muster <- do.call(rbind, lapply(seq_len(nrow(felder)), function(i) {
+  werte <- distribution_binomial(20, size = 11, prob = anteile[i])
+  haeufigkeit <- table(werte)
+  data.frame(
+    gruppe = felder$gruppe[i],
+    reihenfolge = felder$reihenfolge[i],
+    richtig = as.numeric(names(haeufigkeit)),
+    n = as.integer(haeufigkeit)
+  )
+}))
+```
+
+Question
+========
+Expert:innen (erfahrene, sehr gute Lehrkräfte) und Anfänger:innen (Lehrkräfte im ersten Berufsjahr) sehen eine Folge von elf Aufgaben, die entweder in fachdidaktisch sinnvoller Reihenfolge oder in zufälliger Reihenfolge angeordnet sind. Anschließend erinnern sie möglichst viele Aufgaben. Zeichnen Sie in die folgenden vier Felder Daten für jeweils 20 Personen pro Gruppe und Anordnung. Wählen Sie als Darstellungsart ein Histogramm oder einen Dotplot (siehe folgende Beispielabbildung).
+
+```{r beispiel, echo = FALSE, results = "asis", fig.width = 9, fig.height = 3.8, out.width = "100%"}
+library(patchwork)
+
+# Beispieldaten: Anzahl Geschwister von 10 befragten Personen
+geschwister <- data.frame(anzahl = c(0, 1, 1, 1, 2, 2, 2, 3, 3, 5))
+
+beispiel <- ggplot(geschwister, aes(anzahl)) +
+  scale_x_continuous("Anzahl Geschwister", limits = c(-0.5, 5.5), breaks = 0:5) +
+  theme_minimal(base_size = 12) +
+  theme(
+    text = element_text(colour = "#32414B"),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.line = element_line(colour = "#32414B"),
+    legend.position = "none"
+  )
+
+hist_bsp <- beispiel +
+  geom_histogram(binwidth = 1, center = 0, fill = "#B4A069", colour = "white") +
+  scale_y_continuous("Anzahl von Personen", breaks = 0:4)
+
+dot_bsp <- beispiel +
+  geom_dotplot(binwidth = 1, method = "histodot", fill = "#B4A069", colour = "white", dotsize = 0.6) +
+  scale_y_continuous("Anzahl von Personen", breaks = NULL)
+
+print((hist_bsp + dot_bsp + plot_annotation(
+  tag_levels = "A",
+  caption = paste0(
+    "Anzahl Geschwister von 10 befragten Personen: eine Person hat keine Geschwister,\n",
+    "drei Personen haben ein Geschwister, drei Personen haben zwei Geschwister,\n",
+    "zwei Personen haben drei Geschwister und eine Person hat fünf Geschwister.\n",
+    "A: Histogramm (Balkenhöhe = Anzahl von Personen).\n",
+    "B: Dotplot (jeder Punkt = eine Person)."
+  )
+)) & theme(plot.caption = element_text(hjust = 0)))
+```
+
+---
+
+```{r vorlage, echo = FALSE, results = "asis", fig.width = 9, fig.height = 6, out.width = "100%"}
+print(basis(felder) + geom_blank(aes(x = 0, y = 0)))
+```
+
+Solution
+========
+Die Expertiseforschung (Berliner, 1992) legt nahe, dass Expert:innen Unterrichtsereignisse besser erinnern, wenn sie in einer sinnvollen Struktur vorliegen, weil sie auf gespeicherte Schemata typischer Unterrichtsereignisse zurückgreifen können. Bei zufälliger Anordnung fehlt dieser Vorteil weitgehend, und Anfänger:innen profitieren von der Struktur kaum, weil sie die Muster nicht besitzen.
+
+Die folgende Abbildung zeigt ein mögliches Muster (simuliert, nicht aus einer echten Studie).
+
+```{r muster, echo = FALSE, results = "asis", fig.width = 9, fig.height = 6, out.width = "100%"}
+print(basis(muster) + geom_col(aes(richtig, n, fill = gruppe), width = 0.8))
+```
+
+Meta-information
+================
+exname: Plausible Befunde zur Lehrer:innenexpertise zeichnen
+extype: string
+exsolution: muster

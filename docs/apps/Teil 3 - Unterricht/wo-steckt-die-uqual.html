@@ -62,7 +62,7 @@ dialog#danke button{margin-top:1rem;padding:.375rem .75rem;font:inherit;color:#f
 <body>
 <main>
 <h1>Wo steckt die Unterrichtsqualität? Lehrkraft, Klasse, Sonstiges ...</h1>
-<p style="max-width:none">In Studie 1 von Fauth et al. (2020): Schüler:innen schätzen das Classroom Management, den Emotional Support und Clarity of Instruction ihrer Klassenlehrkraft in Klasse 6 und ein Jahr später in Klasse 7 ein. Wie ähnlich schätzen Sie die Klassenmittel für welchen Aspekt der Unterrichtsqualität in beiden Jahren ein – wenn dieselbe Lehrkraft bleibt, und wenn eine neue Lehrkraft die Klasse übernimmt?</p>
+<p style="max-width:none">In Studie 1 von Fauth et al. (2020): Schüler:innen schätzen das Classroom Management ihrer Klassenlehrkraft in Klasse 6 und ein Jahr später in Klasse 7 ein. Wie ähnlich schätzen Sie die Klassenmittel des Classroom Managements in beiden Jahren ein – wenn dieselbe Lehrkraft bleibt, und wenn eine neue Lehrkraft die Klasse übernimmt?</p>
 
 <div class="panel">
   <div class="ctl"><label for="pc">Stabile Klassenunterschiede (lehrkraftunabhängig)</label><input id="pc" type="range" min="0" max="100" value="0"><output id="vc"></output></div>
@@ -171,7 +171,7 @@ draw();
   // URL der Apps-Script-Web-App (endet auf /exec)
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbyalzKP4RU4su2tJ62Bv-8XyyjlHyswB2Gzop2gTyk_ZHeqST2Bpf1Q3BHUP8GnAcI1/exec";
   const APP = "wo-steckt-die-uqual";
-  const IDS = ["pc","pt"];
+  const IDS = [];
   const CONSENT_KEY = "einschaetzung_id";
   const sendBtn = document.getElementById("send");
   const danke = document.getElementById("danke");
@@ -189,7 +189,10 @@ draw();
 
   sendBtn.addEventListener("click", function () {
     const payload = { app: APP, id: getOrCreateId(), timestamp: new Date().toISOString() };
-    IDS.forEach(function (k) { payload[k] = +document.getElementById(k).value; });
+    const pc = +document.getElementById("pc").value;
+    const pt = Math.min(+document.getElementById("pt").value, 100 - pc);
+    payload.r_gleiche_lehrkraft = (pc + pt) / 100;
+    payload.r_neue_lehrkraft = pc / 100;
     sendBtn.disabled = true;
     sendBtn.classList.add("busy");
     // text/plain und no-cors vermeiden den CORS-Preflight von Apps Script

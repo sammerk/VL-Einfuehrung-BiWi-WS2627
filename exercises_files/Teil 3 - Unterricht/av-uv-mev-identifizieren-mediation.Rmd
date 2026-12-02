@@ -96,7 +96,7 @@ answerlist(ifelse(ex_solution, "Richtig.", "Falsch."), markup = "markdown")
 
 Meta-information
 ================
-exname: AV UV & MeV identifizieren (Mediation)
+exname: AV UV und MeV identifizieren (Mediation)
 extype: schoice
 exsolution: `r mchoice2string(ex_solution)`
 exshuffle: true

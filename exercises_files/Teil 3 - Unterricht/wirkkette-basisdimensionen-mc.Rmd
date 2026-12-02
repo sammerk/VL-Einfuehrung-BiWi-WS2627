@@ -1,0 +1,63 @@
+
+```{r setup, echo = FALSE, results = "hide"}
+library(exams)
+
+# Abbildung 2 (Folie 21), Pfeile aus dem Typst-Code der Folie übernommen
+uv_namen  <- c(Cog = "Kognitive Aktivierung", Class = "Klassenführung", Student = "Konstruktive Unterstützung")
+mev_namen <- c(Depth = "Intensität der Verarbeitungstiefe", Time = "Aktive Lernzeit (Time-on-task)", Need = "Erleben von Bedürfnisbefriedigung")
+av_namen  <- c(Ach = "Fachliche Leistung", Motiv = "Motivation")
+kanten_uv_mev <- c("Cog-Depth", "Class-Depth", "Class-Time", "Class-Need", "Student-Need")
+kanten_mev_av <- c("Depth-Ach", "Time-Ach", "Need-Motiv")
+
+kombi <- expand.grid(UV = names(uv_namen), MeV = names(mev_namen), AV = names(av_namen),
+                     stringsAsFactors = FALSE)
+kombi$uv_mev <- paste(kombi$UV, kombi$MeV, sep = "-") %in% kanten_uv_mev
+kombi$mev_av <- paste(kombi$MeV, kombi$AV, sep = "-") %in% kanten_mev_av
+kombi$richtig <- kombi$uv_mev & kombi$mev_av
+
+# Drei vollständige Wirkketten (von fünf möglichen) und drei unvollständige Kombinationen
+richtige <- kombi[kombi$richtig, ]
+falsche  <- kombi[!kombi$richtig, ]
+auswahl  <- rbind(richtige[sample(nrow(richtige), 3), ], falsche[sample(nrow(falsche), 3), ])
+auswahl  <- auswahl[sample(nrow(auswahl)), ]
+
+antworten <- sprintf("UV = %s; MeV = %s; AV = %s",
+                     uv_namen[auswahl$UV], mev_namen[auswahl$MeV], av_namen[auswahl$AV])
+
+fehlend <- function(i) {
+  f <- character(0)
+  if (!auswahl$uv_mev[i]) f <- c(f, paste0("»", uv_namen[auswahl$UV[i]], "« → »", mev_namen[auswahl$MeV[i]], "«"))
+  if (!auswahl$mev_av[i]) f <- c(f, paste0("»", mev_namen[auswahl$MeV[i]], "« → »", av_namen[auswahl$AV[i]], "«"))
+  paste(f, collapse = " und ")
+}
+erklaerung <- vapply(seq_len(nrow(auswahl)), \(i) {
+  if (auswahl$richtig[i]) "Richtig: Beide Pfeile der Wirkkette sind in der Abbildung vorhanden."
+  else paste0("Falsch: In der Abbildung fehlt der Pfeil ", fehlend(i), ".")
+}, character(1))
+
+ex_solution <- auswahl$richtig
+```
+
+Question
+========
+Die drei Basisdimensionen von Unterrichtsqualität von Klieme und Kolleg:innen nehmen einen mediierten Zusammenhang zwischen den Unterrichtsqualitätsdimensionen und den Schüler:innenoutcomes an. Welche der folgenden Kombinationen von Unabhängiger Variable (UV), Mediatorvariable (MeV) und Abhängiger Variable (AV) werden dort postuliert?
+
+```{r questionlist, echo = FALSE, results = "asis"}
+answerlist(antworten, markup = "markdown")
+```
+
+Solution
+========
+Eine Wirkkette ist vollständig, wenn ein Pfeil von der UV zur MeV und ein Pfeil von der MeV zur AV existiert.
+
+
+```{r solutionlist, echo = FALSE, results = "asis"}
+answerlist(erklaerung, markup = "markdown")
+```
+
+Meta-information
+================
+exname: Wirkketten aus Abbildung 2
+extype: mchoice
+exsolution: `r mchoice2string(ex_solution)`
+exshuffle: 3

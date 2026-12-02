@@ -1,0 +1,71 @@
+```{r setup}
+#| include: false
+library(exams)
+
+# Richtige Werte (Fauth et al., 2020, Studie 1) -- bitte prüfen/anpassen
+r_gleich <- 0.60
+r_neu    <- 0.30
+
+# Antwortoptionen: richtiges Paar + Distraktoren (r_gleich >= r_neu, wie in der App)
+fmt <- function(x) format(x, nsmall = 2, decimal.mark = ",")
+paare <- rbind(
+  c(r_gleich, r_neu),
+  c(r_neu, r_gleich),
+  c(r_gleich, r_gleich),
+  c(r_neu, r_neu),
+  c(r_gleich, 0),
+  c(1, r_neu)
+)
+paare <- unique(paare)
+paare <- rbind(paare[1, ], paare[-1, ][sample(nrow(paare) - 1, 4), ])
+antworten <- sprintf("Gleiche Lehrkraft: r = %s; neue Lehrkraft: r = %s",
+                     fmt(paare[, 1]), fmt(paare[, 2]))
+loesung <- c(TRUE, rep(FALSE, 4))
+
+# App suchen (relativ zum Arbeitsverzeichnis, ggf. nach oben)
+app_pfad <- "apps/Teil 3 - Unterricht/wo-steckt-die-uqual.html"
+# exams rendert in einem Temp-Ordner: Projektwurzel per Umgebungsvariable
+# EXAMS_PROJEKT setzen, sonst Fallback auf festen Pfad
+wurzeln <- c(Sys.getenv("EXAMS_PROJEKT"), getwd(),
+  "/Users/samuelmerk/Library/CloudStorage/OneDrive-UTCloud/UT/Lehre/Lehre_WS_2627/VL-Einfuehrung-BiWi-WS2627")
+kand <- file.path(wurzeln, app_pfad)
+kand <- kand[file.exists(kand)][1]
+stopifnot(file.exists(kand))
+html <- paste(readLines(kand, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+
+# Abschicken-Panel, Dankes-Dialog und Sende-Skript entfernen
+html <- sub('(?s)<div class="panel">\\s*<div class="send-row">.*?</div>\\s*</div>\\s*(?=</main>)',
+            "", html, perl = TRUE)
+html <- sub('(?s)<dialog id="danke">.*?</dialog>', "", html, perl = TRUE)
+html <- sub('(?s)<script>\\s*\\(function \\(\\) \\{\\s*"use strict";\\s*// URL der Apps-Script.*?</script>',
+            "", html, perl = TRUE)
+stopifnot(!grepl("SHEET_URL|id=\"send\"", html))
+
+app_uri <- paste0("data:text/html;base64,",
+                  gsub("\n", "", xfun::base64_encode(charToRaw(html))))
+iframe <- sprintf('<iframe src="%s" style="width:100%%;height:1150px;border:0" title="Wo steckt die Unterrichtsqualität?"></iframe>',
+                  app_uri)
+```
+
+Question
+========
+Untersuchen Sie die interaktive Abbildung. Verändern Sie die Anteile stabiler Klassen- und Lehrkraft-Unterschiede mit den Reglern.
+
+`r iframe`
+
+Welche Kombination der beiden Korrelationen (r) der Klassenmittel zwischen Klasse 6 und 7 passt zu Ihrer Einstellung der Regler?
+
+```{r answerlist, echo = FALSE, results = "asis"}
+answerlist(antworten, markup = "markdown")
+```
+
+Solution
+========
+Bei derselben Lehrkraft entspricht r dem Anteil stabiler Klassen- plus Lehrkraft-Unterschiede (`r fmt(r_gleich)`). Bei neuer Lehrkraft bleibt nur der Klassenanteil (`r fmt(r_neu)`).
+
+Meta-information
+================
+exname: wo-steckt-die-uqual
+extype: schoice
+exsolution: `r mchoice2string(loesung)`
+exshuffle: TRUE

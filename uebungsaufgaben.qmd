@@ -146,3 +146,12 @@ exams2forms(
   converter = "pandoc"
 )
 ```
+
+### Wirkketten der Basisdimensionen erkennen
+```{r quiz-wirkkette, echo = FALSE, message = FALSE, results = "asis"}
+exams2forms(
+  "exercises_files/Teil 3 - Unterricht/wirkkette-basisdimensionen-mc.Rmd",
+  n = 9,
+  converter = "pandoc"
+)
+```

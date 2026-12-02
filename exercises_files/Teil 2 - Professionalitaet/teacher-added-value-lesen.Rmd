@@ -76,11 +76,15 @@ repeat {
   beste <- names(which.max(zusatz))
   if (diff(sort(zusatz, decreasing = TRUE)[2:1]) > 0.3) break
 }
-richtig_genannt <- runif(1) < 0.5
+# Aussage 1 und 2 so ziehen, dass mindestens eine richtig ist (Aussage 3 ist immer falsch;
+# sonst gäbe es Kopien ohne richtige Antwort, was bei mchoice nicht zulässig ist)
+zulaessig <- list(c(TRUE, TRUE), c(TRUE, FALSE), c(FALSE, TRUE))
+wahl <- zulaessig[[sample(length(zulaessig), 1)]]
+variante2 <- if (wahl[1]) 1 else 2
+richtig_genannt <- wahl[2]
 
 genannt <- if (richtig_genannt) beste else sample(setdiff(klassen, beste), 1)
 # Je Variante wird die Aussage spiegelbildlich formuliert (Wahrheitswert bleibt gleich)
-variante2 <- sample(1:2, 1)
 variante4 <- sample(1:2, 1)
 # Item 2: vertikaler Abstand (richtig) bzw. horizontaler Abstand (falsch)
 loesung <- c(variante2 == 1, genannt == beste, FALSE)
