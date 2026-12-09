@@ -145,9 +145,13 @@ return {
     local content = "---\n" .. metafile:read("*a") .. "\n---\n"
     metafile:close()
     local glossary = pandoc.read(content, "markdown").meta
+    -- Kleinschreibung in neue Tabelle, da das Einfügen neuer Schlüssel
+    -- während pairs() in Lua undefiniert ist (Einträge können fehlen)
+    local lowered = {}
     for key, value in pairs(glossary) do
-      glossary[string.lower(key)] = value
+      lowered[string.lower(key)] = value
     end
+    glossary = lowered
     -- quarto.log.output()
     if kwExists(glossary, term) then
       def = pandoc.utils.stringify(glossary[term])

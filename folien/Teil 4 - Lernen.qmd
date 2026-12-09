@@ -1,0 +1,876 @@
+---
+title: "Lernen"
+subtitle: "Teil 4 der Einführung in das Studium der Bildungswissenschaften"
+author: "Prof. Dr. Samuel Merk"
+semester: "Wintersemester 2026/27"   # freier Text; alternativ date: last-modified
+bibliography: ../references.bib
+csl: ../apa.csl
+filters:
+  - typst-render
+execute:
+  echo: false
+glossary:
+  path: ../glossary.yml
+  popup: click
+engine: knitr
+format:
+  unitue-revealjs:
+    auto-stretch: false
+    smaller: true
+    institute: "Institut für Erziehungswissenschaft"
+    faculty: "Wirtschafts- und Sozialwissenschaftliche Fakultät"
+    footer: "Prof. Dr. Samuel Merk · Lernen"
+    embed-resources: true
+    # titel-qr: "https://uni-tuebingen.de"   # QR-Code statt Titelbild
+    # title-image: "../test.png"
+---
+
+```{r}
+#| include: false
+knitr::knit_engines$set(typst = function(options) {
+  knitr::asis_output(paste0("\n```{.typst-render-cell}\n", paste(options[["code"]], collapse = "\n"), "\n```\n"))
+})
+```
+
+
+
+## In diesem Teil {{< iconify fluent:calendar-agenda-clock-16-filled >}} {.center}
+* Lernen, Gedächtnis und Wissen
+    * Lernbegriff: Verhaltenssteuerung und Wissensaufbau
+    * Das 3-Speicher-Modell und das Arbeitsgedächtnis
+    * Verdichtung, Vernetzung und Konzeptwandel
+* Wer lernt leichter? Intelligenz, Vorwissen und Motivation
+* Psychologische Lerntheorien und ihre kritische Würdigung
+* Wie lässt sich Lernen unterstützen?
+* Forschungsorientierte Vertiefung: Wie wirksam sind Lerntechniken?
+* Mythen über das Lernen
+
+
+## Vorwissensaktivierung {{< iconify fa7-solid:dumbbell >}} {.center}
+::: {.columns}
+::: {.column width="60%"}
+> Wie werden Sie für die Klausur lernen? Nennen Sie unter [reco.science/qSTRUY](https://reco.science/qSTRUY) die zwei bis drei Lernstrategien, die Sie am häufigsten nutzen. Ich greife Ihre Antworten am Ende dieses Teils wieder auf.
+:::
+
+::: {.column width="40%"}
+![](../images/qr-reco-qSTRUY.png){width=80% fig-alt="QR-Code zu https://reco.science/qSTRUY"}
+:::
+:::
+
+
+# Lernen, Gedächtnis und Wissen
+
+## Was ist Lernen? {.scrollable}
+
+* Stern [-@stern2021, S. 23] definiert Lernen in Anlehnung an Hasselhorn und Gold als »*Prozess, bei dem es zu überdauernden Änderungen im Verhaltenspotenzial als Folge von Erfahrungen kommt*«
+* Gemeint ist keine zufällige, sondern eine **auf ein Problem ausgerichtete**, nachhaltige Veränderung, die Rückschläge einschließen kann. Ungenutzte Gedächtnisspuren zerfallen schnell wieder
+* **Funktion:** Lernen findet in der Interaktion von Individuum und Umgebung statt und hilft, deren Anforderungen zunehmend besser zu bewältigen [@stern2021]
+* **Verhaltens*potenzial*, nicht Verhalten:** Frühere Definitionen sprechen von der »relativ stabile[n] Veränderung des Verhaltens« [@stern2018lernen, S. 106]. Der Begriff *Potenzial* trägt der Tatsache Rechnung, dass sich Gelerntes nicht zwangsläufig im Verhalten zeigt
+* **Performanz und Kompetenz:** Lehrkräfte können nicht in die Köpfe ihrer Schüler:innen schauen. Lernen wird aus beobachtbarer Leistung in Anforderungssituationen (**Performanz**, z.B. Antworten, Testaufgaben) *erschlossen*. Lernen ist also ein {{< glossary "Latentes Konstrukt" display="latentes Konstrukt" >}} (vgl. Konstruktvalidität aus Teil 1)
+
+:::{.footer}
+:::
+
+## Zwei Perspektiven auf Lernen {.scrollable}
+### Verhaltenssteuerung und Wissensaufbau [@stern2021]
+
+:::: {.columns}
+
+::: {.column width="48%"}
+#### Lernen als Verhaltenssteuerung
+* Konditionierung koppelt zuvor unverbundene Reize und Reaktionen im Gedächtnis, bei Menschen wie Tieren
+* *Klassisch:* Reize steuern das Verhalten (Hinweise auf Gefahren oder Ressourcen)
+* *Operant:* Das Individuum steuert durch sein Verhalten das Auftreten von Reizen
+* Für die Schule relevant, v.a. für **Klassenführung** (vgl. Teil 3)
+* Auch manches Schulwissen lässt sich so erwerben (Einmaleins, Grundwortschatz)
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+#### Lernen als Aufbau von Wissen
+* Schulisches Lernen zielt auf Wissen, das über Symbolsysteme (Sprache, Schrift, mathematische Zeichen) vermittelt wird
+* Rein assoziativ gelerntes Wissen bleibt oft unflexibel, also {{< glossary "Träges Wissen" display="träges Wissen" >}}: Wer 4 × 8 nur auswendig kann, sieht nicht, dass 4 × 16 das Doppelte ist; wer »Stuhl – chair« gespeichert hat, kann damit noch keine Sätze bilden
+* Kulturell entstandenes Wissen (Schrift, Mathematik) müssen Lernende nicht erfinden, aber selbst **(re-)konstruieren** und in ihr Wissensnetz einbauen
+:::
+
+::::
+
+:::{.footer}
+:::
+
+## Lernen und Gedächtnis
+
+::: {style="width: 78%;"}
+
+```{typst}
+//| label: fig-gedaechtnismodell
+//| cap: "An menschlichem Lernen beteiligte Gedächtnisprozesse und geistige Ressourcen (nach Stern, 2021, Abb. 2, entwickelt von Elsbeth Stern und Lennart Schalk)"
+//| classes: lightbox
+#set page(width: auto, height: auto, margin: 6pt, fill: rgb("#F2F4F4"))
+#set text(font: ("Arial", "Liberation Sans"), size: 11pt, fill: rgb("#1f1f33"), lang: "de")
+
+#let rot = rgb("#A51E37")
+#let gold = rgb("#B4A069")
+#let anthrazit = rgb("#32414B")
+#let k = 0.5pt   // 1 Einheit = 0.5pt
+
+#let at(x, y, body) = place(top + left, dx: x * k, dy: (y - 50) * k, body)
+
+#let box2(x, y, w, h, body, col: anthrazit, fill: white, th: 1.3pt) = at(x, y, rect(
+  width: w * k, height: h * k, radius: 6pt, inset: 4pt, fill: fill, stroke: th + col,
+  align(center + horizon, body),
+))
+
+// Pfeilform (Fünfeck), dir: right oder left
+#let pent(x, y, w, h, body, dir: right, col: anthrazit) = {
+  let t = 40
+  let pts = if dir == right {
+    ((0, 0), (w - t, 0), (w, h / 2), (w - t, h), (0, h))
+  } else {
+    ((t, 0), (w, 0), (w, h), (t, h), (0, h / 2))
+  }
+  at(x, y, polygon(fill: white, stroke: 1.3pt + col, ..pts.map(p => (p.at(0) * k, p.at(1) * k))))
+  let ix = if dir == right { x } else { x + t }
+  at(ix, y, box(width: (w - t) * k, height: h * k, align(center + horizon, body)))
+}
+
+#let head(tx, ty, ux, uy, col) = at(0, 0, curve(
+  fill: col, stroke: none,
+  curve.move((tx * k, ty * k)),
+  curve.line(((tx - 14 * ux - 6 * uy) * k, (ty - 14 * uy + 6 * ux) * k)),
+  curve.line(((tx - 14 * ux + 6 * uy) * k, (ty - 14 * uy - 6 * ux) * k)),
+  curve.close(),
+))
+
+#let arr(x1, y1, x2, y2, col: anthrazit, both: false) = {
+  let dx = x2 - x1
+  let dy = y2 - y1
+  let len = calc.sqrt(dx * dx + dy * dy)
+  let ux = dx / len
+  let uy = dy / len
+  let sx = if both { x1 + 14 * ux } else { x1 }
+  let sy = if both { y1 + 14 * uy } else { y1 }
+  at(0, 0, line(start: (sx * k, sy * k), end: ((x2 - 14 * ux) * k, (y2 - 14 * uy) * k), stroke: 1.2pt + col))
+  head(x2, y2, ux, uy, col)
+  if both { head(x1, y1, -ux, -uy, col) }
+}
+
+#let lab(x, y, w, body, al: center, size: 10pt) = at(x, y, box(width: w * k, align(al, text(size: size, body))))
+
+#box(width: 1500 * k, height: 780 * k)[
+  // Langzeitgedächtnis (Rahmen)
+  #at(640, 300, rect(width: 700 * k, height: 470 * k, radius: 8pt, fill: rgb("#E4E8EA"), stroke: 1.3pt + anthrazit))
+  #lab(940, 400, 400, text(weight: "bold", fill: anthrazit, size: 13pt)[Langzeitgedächtnis])
+  #lab(940, 445, 400, size: 10.5pt)[
+    Modalitätsspezifische Repräsentationen \
+    Reiz-Reaktions-Assoziationen \
+    Abstrahiertes Wissen: \
+    prozedurales Wissen, \
+    deklaratives Wissen \ (z.B. Fakten, Konzepte)
+  ]
+
+  // Informationen aus der Umwelt
+  #pent(20, 80, 250, 130, [Informationen \ aus der Umwelt])
+
+  // Ultrakurzzeitgedächtnis
+  #box2(320, 90, 240, 110, text(weight: "bold")[Ultrakurzzeit- \ gedächtnis])
+
+  // Arbeitsgedächtnis
+  #box2(860, 80, 330, 130, text(weight: "bold", fill: rot, size: 13pt)[Arbeitsgedächtnis], col: rot, th: 2pt)
+
+  // Aufnahme
+  #arr(560, 145, 860, 145)
+  #lab(580, 95, 260)[Aufnahme]
+  #lab(580, 158, 260, size: 9pt)[inzidentell oder intentional]
+
+  // Aktualisierung (Schleife)
+  #at(0, 0, curve(
+    stroke: 1.2pt + anthrazit,
+    curve.move((1190 * k, 110 * k)),
+    curve.line((1240 * k, 110 * k)),
+    curve.line((1240 * k, 180 * k)),
+    curve.line((1204 * k, 180 * k)),
+  ))
+  #head(1190, 180, -1, 0, anthrazit)
+  #lab(1250, 130, 200, al: left)[Aktualisierung]
+
+  // Kernwissen
+  #box2(1210, 620, 270, 120, [#text(weight: "bold", fill: gold.darken(30%))[Kernwissen] \ #text(size: 9.5pt)[als Voraussetzung für \ privilegiertes Lernen]], col: gold, th: 2pt)
+
+  // Kognitive Prozesse
+  #box2(320, 330, 380, 400, [
+    #text(weight: "bold", fill: anthrazit, size: 12pt)[Motorische Handlung] \
+    #text(size: 10pt)[oder] \
+    #text(weight: "bold", fill: anthrazit, size: 12pt)[kognitive Prozesse] \
+    #v(4pt)
+    Erinnern \ Verstehen \ Anwenden \ Analysieren \ Evaluieren \ Erschaffen
+  ], col: gold, th: 2pt)
+
+  // Aktivierung / Speicherung
+  #arr(900, 210, 900, 420)
+  #arr(900, 420, 700, 420)
+  #lab(760, 240, 130, al: right, size: 10pt)[Aktivierung]
+  #arr(1060, 210, 1060, 300, both: true)
+  #lab(1075, 240, 140, al: left, size: 10pt)[Speicherung]
+
+  // Emotionen
+  #box2(860, 720, 300, 90, [Voraussetzungen \ für #text(weight: "bold", fill: rot)[Emotionen]])
+
+  // Beobachtbares Verhalten
+  #arr(320, 530, 280, 530)
+  #pent(20, 465, 260, 130, [Beobachtbares \ Verhalten oder \ Leistung], dir: left)
+]
+```
+
+:::
+
+:::{.footer}
+:::
+
+## Das 3-Speicher-Modell {.scrollable}
+### Ultrakurzzeit-, Arbeits- und Langzeitgedächtnis [@atkinson1968; @stern2021]
+
+* **Ultrakurzzeitgedächtnis** (*sensory memory*): nimmt alle eingehenden Sinnesreize auf; artspezifisch (Hunde hören mehr Töne, Menschen sehen differenzierter). Nicht weiterverarbeitete visuelle Information zerfällt nach etwa 250 Millisekunden [@sperling1960]
+* Welche Reize weiterverarbeitet werden, hängt von ihrer **Intensität**, dem **Motivzustand** und den **Emotionen** ab (Gefahrensignale haben Vorrang)
+* **{{< glossary "Arbeitsgedächtnis" >}}:** wählt aus, welchen Reizen Aufmerksamkeit geschenkt wird und was ins Langzeitgedächtnis gelangt. Stern nennt es das wichtigste Konstrukt der wissenschaftlichen Psychologie, so zentral wie das Atom für die Chemie
+* **Langzeitgedächtnis:** speichert Erfahrung; ohne es wäre keine überdauernde Veränderung möglich
+* **Angeborene Strukturen:** Das Gehirn ist bei Geburt kein unbeschriebenes Blatt
+    * *Festverdrahtet:* durch Erfahrung nicht veränderbar, z.B. die Müller-Lyer-Täuschung, die uns beim räumlichen Sehen hilft
+    * *Vorverdrahtet:* durch Erfahrung formbar, z.B. Prägung bei Graugänsen (Lorenz)
+    * **Kernwissen:** Säuglinge achten besonders auf Sprache, kleine Mengen und Objektbewegungen. Darauf baut {{< glossary "Privilegiertes Lernen" display="privilegiertes Lernen" >}} auf (Muttersprache, Zählen) ohne gezielte Instruktion
+* **Achtung, Fehlschluss:** Dass Kleinkinder so viel beiläufig lernen, heißt nicht, dass ihre Lernfähigkeit allgemein unbegrenzt ist. **Kulturtechniken** sind evolutionär jung und setzen ein effizientes Arbeitsgedächtnis voraus, das erst in der Adoleszenz voll ausreift
+
+:::{.footer}
+:::
+
+## Die Funktionsweise des Arbeitsgedächtnisses {.scrollable}
+
+* **Begrenzte Kapazität:** Eine lange Wegbeschreibung (»zweimal links, dann rechts, an der Ampel ...«) überschreitet schnell die Kapazität. Die Begrenzung ist aber funktional, weil sie zielgerichtetes Handeln ermöglicht
+* **Vier Funktionen**, die bei komplexen Anforderungen gleichzeitig erfüllt werden müssen [@stern2021]:
+    1. eingehende Information **verfügbar halten**
+    2. passendes Wissen aus dem Langzeitgedächtnis **aktivieren**
+    3. ablenkende Information **hemmen**
+    4. bei Zielhierarchien zwischen Ober- und Unterzielen **wechseln** (aktualisieren)
+* **Intentional vs. inzidentell:** Wer einen Text verstehen will, achtet nicht auf die Schriftfarbe. Leuchtend pinke Buchstaben fallen trotzdem auf: Für Unerwartetes und Intensives bleibt ein Kanal offen, im Unterricht z.B. für starke Emotionen
+* **Analogie der dimmbaren Glühbirnen:** Die maximale Helligkeit (Kapazität) ist vorgegeben und wird auf wenige hell oder viele gedimmt leuchtende Birnen verteilt. Erlischt eine Birne, die noch gebraucht wird, scheitert die Aufgabe
+* Menschen unterscheiden sich in **Kapazität, Flexibilität und Geschwindigkeit** des Arbeitsgedächtnisses. Das wird bei der Intelligenz wieder wichtig
+
+:::{.footer}
+:::
+
+## Liveexperiment {{< iconify fa7-solid:dumbbell >}} {.center}
+> Merken Sie sich die folgende Ziffernfolge. Sie haben fünf Sekunden.
+
+::: {style="font-size: 250%; text-align: center; letter-spacing: 0.15em;"}
+91119893101990
+:::
+
+::: {.fragment}
+> Schreiben Sie die Folge aus dem Gedächtnis auf. Wie viele Ziffern haben Sie korrekt?
+:::
+
+::: {.fragment}
+::: {style="font-size: 250%; text-align: center; letter-spacing: 0.15em;"}
+9.11.1989 · 3.10.1990
+:::
+Mauerfall und Wiedervereinigung: Aus 14 einzelnen Ziffern werden zwei {{< glossary "Chunk" display="Chunks" >}} [Beispiel nach @stern2021]
+:::
+
+## Lernen als Verdichtung von Wissen {.scrollable}
+### Chunking und Prozeduralisierung [@stern2021]
+
+* **Grundgedanke:** Die Kapazität des Arbeitsgedächtnisses ist begrenzt. Ist Wissen aber verdichtet im Langzeitgedächtnis gespeichert, kann im gleichen Zeitraum mehr aktiviert werden: Man denkt salopp gesagt schneller
+* **Chunking (Bündelung):** Durch wiederholte gemeinsame Aktivierung werden Einzelelemente zu größeren Einheiten »zusammengeschweißt«
+    * Geübte Leser:innen erkennen Wörter als Ganzes, sogar mit vertauschten Buchstaben. Müssten sie Buchstabe für Buchstabe lesen, bliebe keine Kapazität für den Inhalt
+    * Vgl. Teil 2: Schachmeister:innen erfassen Stellungen in Chunks, bei Zufallsstellungen verschwindet ihr Vorteil [@chase1973b]
+* **Chunking muss möglichst fehlerfrei und flexibel aufgebaut werden:** Wer das Einmaleins nur auswendig lernt, antwortet auf 7 × 8 sofort, braucht aber lange für »Was ist größer, 6 × 8 oder 7 × 4?«. Besser: über **Ableitungsstrategien** üben (7 × 9 = 7 × 10 − 7). So entsteht ein vernetztes Faktennetz
+* **Prozeduralisierung (Automatisierung):** Viele kleine Handlungsschritte rufen sich mit Übung nacheinander auf, ohne dass das Arbeitsgedächtnis eingreifen muss (Schreiben, Fahrradfahren, binomische Formeln erkennen)
+    * Prozeduralisiertes Wissen lässt sich kaum verbal weitergeben
+    * Es ist in allen Fächern Voraussetzung für höhere geistige Tätigkeiten: Wer Vokabeln automatisiert abrufen kann, hat Kapazität für die Grammatik frei
+
+:::{.footer}
+:::
+
+## Lernen als Explikation und Vernetzung {.scrollable}
+### Der Aufbau von deklarativem Wissen [@stern2021]
+
+* **{{< glossary "Deklaratives Wissen" >}}** lässt sich in Symbolsysteme (Sprache, Schrift, Formeln, Bilder) überführen. Sein Kern sind **Begriffe**, die erst durch Verbindungen zu anderen Begriffen entstehen: Es bilden sich **Begriffsnetzwerke**
+* **Gleiche Wörter, verschiedene Netzwerke:** Ein Hundebesitzer aktiviert bei »Hund« seinen Bello, eine Biologin »domestiziertes Säugetier«. Das erklärt viele Missverständnisse zwischen Lehrkräften und Lernenden
+* **Novizen orientieren sich an Oberflächenmerkmalen**, Expert:innen an definitorischen, theoriegeleiteten Merkmalen (vgl. Teil 2: @chi1981)
+    * Kinder sind in fast allen Gebieten **universelle Novizen**. Nach Stern [-@stern2021] erklärt das altersbedingte Unterschiede im Denken besser als die von Piaget angenommene fehlende Abstraktionsfähigkeit
+    * Beispiele: Ein Reiskorn »wiegt nichts« (Gewicht = sich schwer anfühlen); der Wal ist ein Fisch (Einteilung nach Lebensraum) [@carey2000]
+* **Gut strukturierte Netzwerke erlauben Schlussfolgerungen:** Wer weiß, dass ein Saola ein vietnamesisches Waldrind ist, kann ohne weiteres Wissen schließen, dass es kein Fleisch frisst. Das Arbeitsgedächtnis aktiviert Passendes und hemmt Unpassendes
+* Wie gut das gelingt, hängt von der **Effizienz des Arbeitsgedächtnisses** (Intelligenz) und der **Organisation des Wissens** (Verdichtung und Vernetzung) ab
+
+:::{.footer}
+:::
+
+## Verstehendes Lernen als Konzeptwandel {.scrollable}
+### Wenn Vorwissen im Weg steht [@stern2021]
+
+* Menschen streben nach widerspruchsfreien Erklärungen und bauen schon als Kinder erstaunlich konsistente **naive Theorien**
+    * **Synthetische Modelle:** Kinder, die erfahren, dass die Erde rund ist, konstruieren z.B. eine Halbkugel, auf deren flacher Seite die Menschen wohnen [@vosniadou1992]
+    * Naive Vorstellungen halten sich bis ins Erwachsenenalter, z.B. Evolution als »Recht des Stärkeren« oder »Entschlackung« durch Fasten
+* **Abstrakte Konzepte sind besonders schwer:** Begriffe wie *Kraft*, *Trägheit* oder *Energie* lassen sich nicht auf sinnlich wahrnehmbare Basiseinheiten zurückführen (anders als *Lebewesen*)
+    * Auch Schüler:innen mit guten Physiknoten haben oft kein Newtonsches Weltbild aufgebaut, wie Tests zum konzeptuellen Verständnis (*Force Concept Inventory*) zeigen
+    * Mathematik: Bruchzahlen erfordern eine **Umstrukturierung des Zahlkonzepts** (Multiplikation vergrößert nicht immer). Viele Vorschulkinder lösen »Wie viele Vögel bekommen keinen Wurm?«, aber weniger als 20 % »Wie viel mehr Vögel als Würmer gibt es?«
+* **Konsequenz:** Oft ist nicht fehlendes, sondern **bestehendes Wissen** das Problem. Es genügt nicht, die »richtigen« Begriffe einzuführen; bisher zentrale Merkmale müssen als peripher erkannt werden: {{< glossary "Konzeptwechsel" >}} [@carey2000]
+
+:::{.footer}
+:::
+
+## Wissensarten {.scrollable}
+
+* **Lernen als Wissenserwerb:** Im Kontext von Schule und Hochschule meint »Lernen« typischerweise Wissenserwerb [@renkl2020]
+* **Unterscheidung von Wissensarten:**
+    * **{{< glossary "Deklaratives Wissen" >}}** (»knowing what«): Wissen über Fakten und deren Zusammenhänge, z.B. physikalische Gesetzmäßigkeiten. Ist es in Theorien eingebettet und nach definitorischen Merkmalen organisiert, spricht man auch von **konzeptuellem Wissen**
+    * **{{< glossary "Prozedurales Wissen" >}}** (»knowing how«): Wissen, wie man etwas tut, z.B. ein physikalisches Experiment durchführen können
+    * **{{< glossary "Metakognitives Wissen" >}}**: Wissen über das eigene Wissen und Lernen, z.B. wissen, wie man sich Wissen sinnvoll aneignet
+* **Warum diese Unterscheidung?** Sie wird nicht durch hirnphysiologische Grundlagen gerechtfertigt, sondern dadurch, dass die Wissensarten **auf unterschiedlichen Lernwegen** erworben werden und unterschiedliche Vorhersagen erlauben [@stern2021]
+* **{{< glossary "Schema" display="Schemata" >}}:** Renkl [-@renkl2020] beschreibt Schemata als »skelettartige Wissensstrukturen«, die beim Bearbeiten eines konkreten Problems mit dessen Besonderheiten angereichert werden (z.B. Aufbau einer Erörterung)
+
+:::{.footer}
+:::
+
+## Anwendung von Wissen {.scrollable}
+
+* **Kompetenz:** Von Kompetenz wird gesprochen, wenn Wissen *funktional* ist, also genutzt werden kann, um bestimmte Probleme in bestimmten Situationen zu bearbeiten. Stern [-@stern2021] spricht von **intelligentem Wissen**: einer flexiblen Wissensbasis, in der verdichtete Fakten, prozeduralisierte Handlungen und Konzepte integriert sind
+* **{{< glossary "Träges Wissen" >}}:** Wissen, das zwar reproduziert (z.B. in einer Klausur wiedergegeben), aber nicht zur Bearbeitung von Problemen angewandt werden kann
+* **Lernen als Anknüpfen an Vorwissen** [@renkl2020]:
+    * Neue Information wird an Vorwissen angebunden und im Langzeitgedächtnis abgelegt
+    * Sie lässt sich umso besser abrufen, je mehr Beziehungen zu vorhandenen Wissenselementen bestehen. Immer neues, isoliertes Wissen ist zu vermeiden
+* **Gefahr für den Wissenserwerb:** hohe {{< glossary "Kognitive Belastung" display="kognitive Belastung (Cognitive Load)" >}} [@sweller2011cognitive], z.B. wenn
+    * Lernende sich auf mehrere Dinge gleichzeitig konzentrieren sollen,
+    * der Lerninhalt uneindeutig dargestellt ist oder
+    * Schemata als Vorwissen fehlen
+
+:::{.footer}
+:::
+
+## Wissensarten erkennen {{< iconify fa7-solid:dumbbell >}}
+> Um welche Wissensart handelt es sich jeweils?
+
+:::: {.columns}
+
+::: {.column width="33%"}
+::: {.panel-tabset}
+#### Beispiel
+Lea kann erklären, warum ein Eisberg schwimmt, obwohl er aus demselben Stoff besteht wie das umgebende Wasser.
+
+#### Lösung
+::: {style="font-size:80%"}
+**Deklaratives Wissen:** Wissen über Fakten (Dichteanomalie des Wassers) und deren Zusammenhang (Auftrieb).
+:::
+:::
+:::
+
+::: {.column width="33%"}
+::: {.panel-tabset}
+#### Beispiel
+Tim kann eine Titration flüssig durchführen, ohne über die einzelnen Handgriffe nachzudenken.
+
+#### Lösung
+::: {style="font-size:80%"}
+**Prozedurales Wissen:** Durch Wiederholung prozeduralisiertes Handlungswissen, das kaum Arbeitsgedächtniskapazität beansprucht.
+:::
+:::
+:::
+
+::: {.column width="33%"}
+::: {.panel-tabset}
+#### Beispiel
+Mira merkt beim Lesen, dass sie den Abschnitt nicht verstanden hat, und beschließt, sich die Kernaussagen selbst zu erklären.
+
+#### Lösung
+::: {style="font-size:80%"}
+**Metakognitives Wissen:** Wissen über das eigene Verstehen und über geeignete Lernstrategien.
+:::
+:::
+:::
+
+::::
+
+
+
+# Wer lernt leichter? Intelligenz, Vorwissen und Motivation
+
+## Einschätzung {{< iconify fa7-solid:dumbbell >}} {.center}
+> In einer Studie wird gesagt: »Intelligenz ist zu 50 bis 80 % erblich.« Was genau bedeutet diese Aussage, und was bedeutet sie *nicht*? Formulieren Sie Ihre Interpretation unter [https://bab.si/biwi-merk-2627](https://bab.si/biwi-merk-2627) (🙏🏽 in ganzen Sätzen).
+
+## Intelligenz und Lernen {.scrollable}
+### Zentrale Befunde nach Stern [-@stern2021]
+
+* **Messung:** Der IQ ist normalverteilt (Mittelwert 100; rund 70 % liegen zwischen 85 und 115). Er beschreibt die *Abweichung* einer Person von der mittleren Leistung einer Population, keine absolute Größe wie Masse oder Länge
+* **Intelligenz und Arbeitsgedächtnis:** Kern der Intelligenz ist schlussfolgerndes Denken. Die Effizienz der vier Arbeitsgedächtnisfunktionen (halten, aktivieren, hemmen, wechseln) erklärt Intelligenzunterschiede gut
+* **Erblichkeit richtig lesen:** Erblichkeitsschätzungen beziehen sich nie auf die Intelligenz *einer Person*, sondern auf **Unterschiede (Varianz) in einer Gruppe**. Korrekt heißt es: *Intelligenzunterschiede* sind zu 50 bis 80 % erblich
+    * Die Schätzungen beruhen auf Vergleichen ein- und zweieiiger Zwillinge
+    * Paradox: Je gleicher die Bildungschancen, desto *größer* der genetisch erklärte Anteil, weil dann Umweltunterschiede kaum noch Varianz erzeugen. Die Spanne von 50 bis 80 % spiegelt also unterschiedlich ungleiche Umwelten
+* **Auswirkungen auf das Lernen:** Intelligentere Lernende lernen **schneller**, verarbeiten **tiefer** und machen **weniger Fehler**. Die *Art* der Fehler und die Lernwege unterscheiden sich aber nicht grundsätzlich
+    * Für Lernziele, die alle erreichen sollen (Lesen, Bruchrechnung), ist daher keine Separierung nötig. Innere Differenzierung und jahrgangsübergreifender Unterricht sind aus dieser Sicht sinnvolle Alternativen zu früher Aufteilung auf Schularten
+
+:::{.footer}
+:::
+
+## Vorwissen, Motivation und Unterricht {.scrollable}
+
+* **Vorwissen:** In vielen Studien erklärt Vorwissen Leistungsunterschiede in einem Inhaltsbereich besonders gut. Geringere Intelligenz lässt sich in vielen Gebieten durch mehr Wissen teilweise kompensieren, da verdichtetes Wissen das Arbeitsgedächtnis entlastet. Intelligenz entfaltet ihre Wirkung aber gerade über den Erwerb und die Nutzung von Wissen [@stern2021]
+* **Intelligenz und Motivation nicht gegeneinander ausspielen:**
+    * *Intelligenz* ist ein stabiles, situationsübergreifendes Merkmal; *Motivation* ein situationsabhängiger, formbarer Zustand, der immer auf ein Ziel bezogen ist
+    * Befunde, nach denen Ausdauer Leistung besser erklärt als Intelligenz, stammen teils aus Stichproben mit eingeschränkter Intelligenzvarianz und eher leichten Inhalten (vgl. Varianzeinschränkung)
+    * Nach der Selbstbestimmungstheorie steigt die Anstrengungsbereitschaft, wenn **Kompetenzerleben, Autonomie und soziale Eingebundenheit** ermöglicht werden. Guter Unterricht kann also auch wenig motivierte Schüler:innen zum Lernen bewegen
+* **Rolle des Unterrichts:** Ist ein Mindeststandard an Unterrichtsqualität gesichert, erklären individuelle Voraussetzungen (Intelligenz, Vorwissen) Unterschiede im Lerngewinn meist besser als Unterschiede zwischen Klassen (vgl. App [Wo steckt die Varianz? {{< iconify iconamoon:link-external-bold >}}](../apps/Teil%203%20-%20Unterricht/wo-steckt-die-varianz.html) aus Teil 3)
+    * Gelungener Unterricht zeigt sich nach Stern daran, dass **alle Lernenden Fortschritte machen**, die Leistung danach aber *stärker* mit Intelligenz zusammenhängt als davor
+
+:::{.footer}
+:::
+
+## Kritische Würdigung ✨ {.scrollable}
+### Intelligenzforschung und Schule
+
+* **Stärken:**
+    * Intelligenz ist eines der am besten messbaren und vorhersagestärksten Konstrukte der Psychologie
+    * Die Verbindung zum Arbeitsgedächtnis macht verständlich, *warum* Intelligenz Lernen beeinflusst, und ist damit anschlussfähig an das Gedächtnismodell
+    * Der Befund gleicher Lernwege bei unterschiedlicher Lerngeschwindigkeit hat direkte Konsequenzen für Differenzierung
+* **Zu bedenken:**
+    * **Erblich ≠ unveränderlich:** Erblichkeit beschreibt Varianz in einer bestimmten Population unter bestimmten Umweltbedingungen und sagt nichts darüber, wie stark sich die Intelligenz einer Person durch Förderung verändern ließe
+    * **Normative Schlussfolgerungen** (z.B. Empfehlungen zur Studienwahl oder zur Schulstruktur) folgen nicht allein aus den Befunden, sondern erfordern zusätzliche Wertentscheidungen (vgl. präskriptive Erkenntnisinteressen aus Teil 1)
+    * Intelligenzdiagnostik vor dem zehnten Lebensjahr ist wenig aussagekräftig; seriöse Hochbegabungsdiagnostik findet erst danach statt [@stern2021]
+    * Welche Rolle Intelligenzunterschiede für **ungleiche Bildungschancen** spielen, ist eine Frage, die auch soziologische Perspektiven erfordert
+
+:::{.footer}
+:::
+
+# Psychologische Lerntheorien
+
+## Psychologische Lerntheorien im Überblick {.scrollable}
+
+::: {style="font-size: 72%;"}
+| Lerntheorie | Was ist Lernen? | Schlüsselbegriffe | Prominente Vertreter:innen |
+|:------------|:----------------|:------------------|:---------------------------|
+| Behavioristisch | Verhaltensänderung als Reaktion auf äußere Reize und Konsequenzen | Klassische und operante Konditionierung, Verstärkung, Bestrafung | Pawlow, Thorndike, Skinner |
+| Sozialkognitiv | Lernen durch Beobachtung anderer in Interaktion mit der Umwelt | Modelllernen, stellvertretende Verstärkung | Bandura |
+| Kognitivistisch | Aktive Verarbeitung von Informationen | Informationsverarbeitung, Gedächtnis, Schemata | Tolman (als Wegbereiter), Informationsverarbeitungsansätze |
+| Konstruktivistisch | Individuelle (bzw. soziale) Konstruktion von Wissen | Assimilation, Akkommodation, Zone der nächsten Entwicklung | Piaget, Vygotsky, von Glasersfeld |
+| Humanistisch | Folge von Selbstverwirklichung und Selbstbestimmung | Bedürfnisse, Wertschätzung, Selbstbestimmung | Rogers, Maslow |
+:::
+
+> Die fünf Theorien beantworten die Frage »Was ist Lernen?« auf sehr unterschiedlichen Ebenen: vom beobachtbaren Verhalten über mentale Prozesse bis zur Entfaltung der Person.
+
+:::{.footer}
+:::
+
+## Behavioristische Lerntheorie {.scrollable}
+
+* **Was ist Lernen?** Verhaltensänderung infolge äußerer Reize und der Konsequenzen, die auf Verhalten folgen. Innere (mentale) Prozesse gelten als nicht beobachtbar und werden ausgeklammert
+* **{{< glossary "Operante Konditionierung" >}}** [@skinner1953]: Zunächst zufällig gezeigtes Verhalten wird abhängig von seinen Konsequenzen künftig häufiger oder seltener gezeigt
+
+::: {style="font-size: 85%;"}
+|  | Angenehmer Reiz | Unangenehmer Reiz |
+|:--|:--|:--|
+| **Reiz wird hinzugefügt** | *Positive Verstärkung:* Verhalten wird wahrscheinlicher (z.B. Lob) | *Positive Bestrafung:* Verhalten wird unwahrscheinlicher (z.B. Sanktion) |
+| **Reiz wird entfernt** | *Negative Bestrafung:* Verhalten wird unwahrscheinlicher (z.B. Entzug von Aufmerksamkeit) | *Negative Verstärkung:* Verhalten wird wahrscheinlicher (z.B. Wegfall der Hausaufgabe) |
+:::
+
+* **Diskussion:**
+    * Stark kritisiert, weil die Forschung ursprünglich auf Tierexperimenten beruht und der Mensch auf ein Reiz-Reaktions-Schema reduziert wird
+    * In vielen Bereichen durch angemessenere Lerntheorien abgelöst
+    * Nach wie vor relevant im Umgang mit Unterrichtsstörungen (vgl. Basisdimension Klassenführung). Strafreize bauen kein erwünschtes Verhalten auf, sondern lösen Flucht- und Vermeidungsverhalten aus. Wer z.B. Hausaufgaben als Strafe androht, muss mit oberflächlicher Bearbeitung und negativer emotionaler Besetzung rechnen. Erwünschtes Verhalten muss parallel aufgebaut werden, etwa durch positive Verstärkung [@stern2018lernen; @stern2021]
+    * Rein assoziatives Lernen erzeugt leicht träges Wissen (vgl. Folie »Zwei Perspektiven auf Lernen«)
+
+:::{.footer}
+:::
+
+## Sozialkognitive Lerntheorie {.scrollable}
+
+* **Was ist Lernen?** Lernen ist Folge bewusster Beobachtung und resultiert aus der Interaktion mit der Umwelt [@bandura1977]
+* **{{< glossary "Modelllernen" >}}:**
+    * Lernende beobachten das Verhalten eines Modells und dessen Konsequenzen (stellvertretende Verstärkung)
+    * Bandura unterscheidet vier Teilprozesse: **Aufmerksamkeit**, **Behalten**, **Reproduktion** und **Motivation**
+    * Erwerb und Ausführung sind zu trennen: Das Gelernte wird nicht zwangsläufig im Handeln sichtbar
+    * Gelerntes kann auf ähnliche Situationen übertragen werden
+    * Was beobachtet wird, hängt von den Lernenden ab (Interessen, Werte, Emotionen). Was lässt ein Verhalten als Vorbild erscheinen?
+* **Diskussion:**
+    * Überwindung eines »trivialen« Behaviorismus: Lernen wird mit Prädispositionen der Beobachtenden verbunden
+    * In der Schule mit Blick auf Peergroups und Jugendkulturen interessant: Lehrkräfte sind nicht zwangsläufig die »Modelle« im Sinne von Vorbildern
+
+:::{.footer}
+:::
+
+## Kognitivistische Lerntheorie {.scrollable}
+
+* **Was ist Lernen?** Aktive Verarbeitung von Informationen, nicht bloße Reaktion auf Reize
+* **Wegbereiter Tolman** [-@tolman1948]: Ratten bilden in Labyrinthen »kognitive Karten« und lernen auch ohne Belohnung (latentes Lernen). Lernen ist also nicht auf beobachtbares Verhalten reduzierbar
+* **Grundannahmen des Informationsverarbeitungsansatzes:**
+    * Informationen werden über die Sinnesorgane aufgenommen, im Arbeitsgedächtnis verarbeitet und im Langzeitgedächtnis gespeichert (vgl. @fig-gedaechtnismodell)
+    * Vorwissen, Schemata und die begrenzte Kapazität des Arbeitsgedächtnisses bestimmen, was gelernt wird
+    * Häufig werden hier auch Piagets Mechanismen der **{{< glossary "Assimilation" >}}** (Neues wird in bestehende Schemata eingepasst: ein Hund einer unbekannten Rasse ist trotzdem ein Hund) und **{{< glossary "Akkommodation" >}}** (ein Schema wird angepasst, weil es nicht mehr trägt: ein Waschbär braucht eine neue Kategorie) verortet. Piaget wird aber ebenso oft dem Konstruktivismus zugeordnet
+* **Diskussion:**
+    * Überwindung eines »trivialen« Behaviorismus
+    * Kritik: Lernen wird auf Informationsverarbeitung reduziert, der Mensch »funktioniert« wie ein Computer
+    * Die heutige Lehr-Lernforschung arbeitet überwiegend mit dieser Perspektive (Arbeitsgedächtnis, Vorwissen, Cognitive Load), wie das Gedächtnismodell oben zeigt [@renkl2020; @stern2021]
+    * Stern [-@stern2021] widerspricht Piaget in einem zentralen Punkt: Altersunterschiede im Denken gehen weniger auf fehlende Abstraktionsfähigkeit als auf fehlendes Vorwissen zurück (Kinder als universelle Novizen)
+
+:::{.footer}
+:::
+
+## Konstruktivistische Lerntheorie {.scrollable}
+
+* **Was ist Lernen?** Ein aktiver Prozess der Konstruktion von Wissen. Wissen wird nicht »übertragen«, sondern von Lernenden selbst aufgebaut
+* **Spielarten:**
+    * *Kognitiver Konstruktivismus* (Piaget): Individuen bauen über Assimilation und Akkommodation zunehmend tragfähige Schemata auf [@piaget1976]
+    * *Sozialer Konstruktivismus* (Vygotsky): Wissen entsteht in sozialer Interaktion; Lernen gelingt besonders in der **Zone der nächsten Entwicklung**, also bei Aufgaben, die mit Unterstützung, aber noch nicht allein lösbar sind [@vygotsky1978]
+    * *Radikaler Konstruktivismus* (von Glasersfeld): Ob unsere kognitiven Modelle einer »Außenwelt« entsprechen, ist grundsätzlich nicht feststellbar; Wissen muss nur »passen« (viabel sein) [@vonglasersfeld1995]
+* **Diskussion:**
+    * Starker Einfluss auf die Debatte um die »richtige« Unterrichtsmethode; ähnliche Forderungen finden sich bereits in der Reformpädagogik (um 1900 bis in die 1930er Jahre)
+    * Die Forderung nach »selbstgesteuertem Lernen« beruht oft auf konstruktivistischen Annahmen. Lehrkräfte können demnach nur Anregungen bieten, die Vorstellung der Lehrkraft als Wissensvermittlerin stößt an Grenzen
+    * **Achtung, Verwechslungsgefahr:** Konstruktivismus ist eine Theorie des *Lernens*, keine Theorie des *Lehrens*. Konstruktion ist eine **Tiefenstruktur** (aktive kognitive Verarbeitung), keine **Sichtstruktur** (vgl. Teil 3). Sie kann auch beim Zuhören einer guten Erklärung stattfinden. Reines Entdeckenlassen ohne Anleitung schneidet empirisch schlechter ab als angeleitetes Entdecken oder direkte Instruktion [@mayer2004; @kirschner2006]
+
+:::{.footer}
+:::
+
+## Humanistische Lerntheorie {.scrollable}
+
+* **Was ist Lernen?** Folge von Selbstverwirklichung und Selbstbestimmung [@rogers1969]
+* **Lernprozess als eigene Entfaltung:**
+    * Lernen erfolgt intentional mit Blick auf die eigene, individuelle Entfaltung
+    * Selbstbestimmung ist ein wichtiger Motor von Lernerfolg
+    * Lernen sollte mit positiven Emotionen verbunden sein
+    * Erfolgreiches Lernen setzt die Befriedigung grundlegender Bedürfnisse voraus (vgl. Maslow sowie die Selbstbestimmungstheorie mit den Bedürfnissen nach Kompetenzerleben, Autonomie und sozialer Eingebundenheit)
+* **Diskussion:**
+    * Ausgangspunkt für die Betonung von gutem Klassenklima und Wertschätzung im Lernprozess (vgl. Basisdimension konstruktive Unterstützung und *need satisfaction* im Angebots-Nutzungs-Modell aus Teil 3, @alpchrist2024)
+    * Wenn Selbstbestimmung dominant wird, stellt sich die Frage nach der Rolle der Lehrkraft
+    * Vorgegebene Curricula weichen in diesem Verständnis einer großen Offenheit bzgl. Inhalten und Methoden; Verantwortung wird von der Lehrkraft an die Schüler:innen übertragen
+    * Zentrale Annahmen sind eher normativ begründet als empirisch geprüft
+
+:::{.footer}
+:::
+
+## Diskussion: Tauschen Sie sich aus! {{< iconify fa7-solid:dumbbell >}} {.center}
+> Welche Lerntheorien halten Sie mit Blick auf das Lernen in der Schule für besonders tragfähig, bei welchen sind Sie eher skeptisch und warum? Halten Sie Ihre Argumente unter [https://bab.si/biwi-merk-2627](https://bab.si/biwi-merk-2627) fest (🙏🏽 in ganzen Sätzen) und »voten« Sie die Argumente Ihrer Kommiliton:innen.
+
+## Kritische Würdigung der Lerntheorien {.scrollable}
+
+* **Unterschiedliche Gegenstände:** Die Theorien erklären unterschiedliche *Arten* von Lernen (Gewohnheiten, Nachahmung, Wissenserwerb, Konzeptwechsel, persönliche Entwicklung). Sie sind eher komplementär als konkurrierend
+* **Unterschiedliche Erkenntnisinteressen** (vgl. Teil 1):
+    * Behavioristische, sozialkognitive und kognitivistische Theorien wurden vor allem in Experimenten entwickelt und geprüft ({{< glossary "Kausale (explanative) Erkenntnisinteressen" display="explanative Erkenntnisinteressen" >}})
+    * Der radikale Konstruktivismus ist in erster Linie eine erkenntnistheoretische Position und empirisch kaum prüfbar
+    * Humanistische Ansätze formulieren vor allem, wie Lernen sein *soll* ({{< glossary "Präskriptive/normative Erkenntnisinteressen" display="präskriptive Erkenntnisinteressen" >}})
+* **Normative Aufladung:** Lerntheorien werden gern als Etiketten für Unterrichtsmethoden genutzt (»Behaviorismus = Drill = schlecht«, »Konstruktivismus = Gruppenarbeit = gut«). Damit werden Lerntheorie und Lehrmethode bzw. Tiefen- und Sichtstruktur verwechselt [@mayer2004]
+* **Stand der Lehr-Lernforschung:** Die kognitive Perspektive dominiert und hat die konstruktivistische Grundannahme der *aktiven* Verarbeitung weitgehend integriert [@renkl2020]
+
+:::{.footer}
+:::
+
+## Lerntheorien zuordnen {{< iconify fa7-solid:dumbbell >}} {.center}
+### Beispielaufgabe zur Klausurvorbereitung
+
+::: {.panel-tabset}
+#### Aufgabe
+Ordnen Sie die Aussagen jeweils der am besten passenden psychologischen Lerntheorie (behavioristisch, sozialkognitiv, kognitivistisch, konstruktivistisch, humanistisch) zu:
+
+1. Erfolgreiches Lernen verbindet sich mit positiven Emotionen.
+2. Menschliches Verhalten kann positiv oder negativ verstärkt werden.
+3. Lernen ist ein individueller Prozess der Konstruktion von Wissen.
+4. Lernende sind Beobachtende und orientieren sich an ansprechenden Verhaltensmodellen.
+5. Lernen ist aktive Verarbeitung von Informationen, die durch die Kapazität des Arbeitsgedächtnisses begrenzt ist.
+
+#### Lösung
+| Aussage | Lerntheorie |
+|:--|:--|
+| 1. Positive Emotionen | Humanistisch |
+| 2. Verstärkung | Behavioristisch |
+| 3. Individuelle Konstruktion | Konstruktivistisch |
+| 4. Verhaltensmodelle | Sozialkognitiv |
+| 5. Informationsverarbeitung | Kognitivistisch |
+:::
+
+
+# Wie lässt sich Lernen unterstützen?
+
+## Wissenserwerb unterstützen {.scrollable}
+### Lernförderliche Prozesse [@renkl2020, S. 10--11]
+
+* **Interpretieren:** Informationen auf Basis von Vorwissen deuten, das dafür aktiviert werden muss
+* **Selegieren:** Für eine Aufgabe relevante Informationen auswählen
+* **Organisieren:** Zusammenhänge zwischen mehreren Informationen klären
+* **Elaborieren:** Neue Informationen mit vorhandenem Wissen verbinden
+* **Stärken:** Sich wiederholt mit denselben neuen Informationen befassen
+* **Generieren:** Neues Wissen durch Erkunden und Erforschen von Sachverhalten entdecken
+* **Metakognitives Planen, Überwachen und Regulieren:** z.B. sich selbst fragen, ob das Gelernte verstanden wurde
+
+> **Fokussierte Informationsverarbeitung:** Entscheidend ist, dass die *wesentlichen* Aspekte eines Lerngegenstandes verarbeitet werden. Lehrkräfte können diese Prozesse nur anregen, ausführen müssen sie die Lernenden selbst (vgl. Angebots-Nutzungs-Modell aus Teil 3)
+
+:::{.footer}
+:::
+
+## Kognitive Prozesse {.scrollable}
+### Lernzieltaxonomie nach Krathwohl [-@krathwohl2002]
+
+::: {style="width: 85%;"}
+
+```{typst}
+//| label: fig-taxonomie
+//| cap: "Kognitive Prozessdimension der revidierten Lernzieltaxonomie (nach Krathwohl, 2002)"
+//| classes: lightbox
+#set page(width: auto, height: auto, margin: 6pt, fill: rgb("#F2F4F4"))
+#set text(font: ("Arial", "Liberation Sans"), size: 11pt, fill: rgb("#1f1f33"), lang: "de")
+
+#let rot = rgb("#A51E37")
+#let gold = rgb("#B4A069")
+#let anthrazit = rgb("#32414B")
+#let k = 0.5pt
+
+#let at(x, y, body) = place(top + left, dx: x * k, dy: y * k, body)
+
+#let stufen = (
+  ([Erinnern], [abrufen, wiedererkennen]),
+  ([Verstehen], [erklären, zusammenfassen]),
+  ([Anwenden], [ausführen, übertragen]),
+  ([Analysieren], [gliedern, zuordnen]),
+  ([Evaluieren], [prüfen, beurteilen]),
+  ([Erschaffen], [entwerfen, planen]),
+)
+
+#let W = 200
+#let H = 70
+
+#box(width: (6 * W + 20) * k, height: (6 * H + 100) * k)[
+  #for (i, s) in stufen.enumerate() {
+    let x = i * W
+    let h = (i + 1) * H
+    let y = 6 * H - h + 20
+    let col = rot.lighten((5 - i) * 13%)
+    let fg = if i < 2 { anthrazit } else { white }
+    at(x, y, rect(width: (W - 8) * k, height: h * k, fill: col, radius: (top: 4pt), stroke: none))
+    at(x, y + 8, box(width: (W - 8) * k, align(center, text(fill: fg, weight: "bold", size: 11pt, s.at(0)))))
+    at(x, y + 36, box(width: (W - 8) * k, align(center, text(fill: fg, size: 8.5pt, s.at(1)))))
+  }
+  // Pfeil unten
+  #at(0, 6 * H + 40, line(length: (6 * W - 8) * k, stroke: 1.2pt + anthrazit))
+  #at((6 * W - 22), 6 * H + 33, polygon(fill: anthrazit, (0pt, 0pt), (14 * k, 7 * k), (0pt, 14 * k)))
+  #at(0, 6 * H + 55, box(width: (6 * W) * k, align(center, text(size: 10pt, fill: anthrazit)[zunehmende Komplexität der kognitiven Prozesse (keine strikt kumulative Hierarchie)])))
+]
+```
+
+:::
+
+* Die revidierte Taxonomie ist **zweidimensional**: Kognitive Prozesse (s. Abbildung) werden mit einer **Wissensdimension** (Fakten-, Konzept-, Prozedur- und metakognitives Wissen) gekreuzt
+* Sie hilft, Lernziele und Aufgaben im Unterricht präzise zu formulieren und zu prüfen, ob Ziele, Unterricht und Prüfung zueinander passen (vgl. {{< glossary "Constructive alignment" >}})
+* Komplexere Prozesse setzen in der Regel einfachere voraus: Man kann nur verstehen, was man erinnern kann [@stern2021]. Die Revision verzichtet aber auf eine *strikt* kumulative Hierarchie, die Kategorien dürfen sich überlappen [@krathwohl2002]
+* Ein grobes Missverständnis wäre es, die Prozesse im Unterricht nacheinander »abzuarbeiten«. Wissensaufbau gleicht nicht dem Besteigen einer Treppe, sondern einer nicht kontinuierlich verlaufenden Optimierung von Netzwerken aus deklarativem und prozeduralem Wissen [@stern2021]
+* Im Unterricht laufen Prozesse parallel ab: Während Vokabeln noch erinnert werden, wird Grammatik schon angewandt
+* Deklaratives Wissen kann durch direkte Instruktion (wie in einer Vorlesung) erworben werden; ein vertieftes konzeptuelles Verständnis setzt eine eigenaktive Auseinandersetzung mit diesem Wissen voraus
+
+:::{.footer}
+:::
+
+## Kognitiv aktivierende Lernformen {.scrollable}
+### Eine Auswahl nach Stern et al. [-@stern2018lernen; vgl. auch @stern2021]
+
+* **Kontrastierende Fälle:** Worin besteht das Grundproblem eines Lerngegenstandes und warum kann man unterschiedlich damit umgehen? Gemeinsamkeiten trotz Unterschieden erkennen
+* **Selbsterklärungen:** Lerninhalte sich selbst und anderen erklären und dabei vertieft durchdenken
+* **Holistischer Vergleich:** (Wissenschaftlich) korrekte Modelle mit naiven, teils fehlerhaften Modellen vergleichen
+* **Metakognitives Fragen:** Hinterfragen, was man bereits gut kann und was man noch nicht verstanden hat
+
+> Diese Lernformen konkretisieren die Basisdimension **kognitive Aktivierung** aus Teil 3: Sie beschreiben nicht eine bestimmte Sichtstruktur, sondern Angebote für vertiefte Verarbeitung, die in sehr unterschiedlichen Sozialformen und Methoden umgesetzt werden können.
+
+:::{.footer}
+:::
+
+## Taxonomiestufen bestimmen {{< iconify fa7-solid:dumbbell >}}
+> Welchem kognitiven Prozess nach Krathwohl [-@krathwohl2002] lassen sich die folgenden Aufgaben aus dieser Vorlesung schwerpunktmäßig zuordnen?
+
+:::: {.columns}
+
+::: {.column width="33%"}
+::: {.panel-tabset}
+#### Aufgabe
+Nennen Sie die drei Basisdimensionen von Unterrichtsqualität.
+
+#### Lösung
+::: {style="font-size:80%"}
+**Erinnern:** Wissen wird aus dem Langzeitgedächtnis abgerufen.
+:::
+:::
+:::
+
+::: {.column width="33%"}
+::: {.panel-tabset}
+#### Aufgabe
+Erklären Sie, warum Schachmeister:innen Zufallsstellungen nicht besser rekonstruieren als Anfänger:innen.
+
+#### Lösung
+::: {style="font-size:80%"}
+**Verstehen:** Ein Befund wird mithilfe eines Konzepts (Chunks) erklärt.
+:::
+:::
+:::
+
+::: {.column width="33%"}
+::: {.panel-tabset}
+#### Aufgabe
+Beurteilen Sie die interne Validität einer Studie, die Lernerfolg vor und nach einer Fortbildung ohne Kontrollgruppe vergleicht.
+
+#### Lösung
+::: {style="font-size:80%"}
+**Evaluieren:** Eine Studie wird anhand von Kriterien (Gütekriterien aus Teil 1) beurteilt.
+:::
+:::
+:::
+
+::::
+
+
+# Forschungsorientierte Vertiefung: Wie wirksam sind Lerntechniken?
+
+## Einschätzung {{< iconify fa7-solid:dumbbell >}} {.center}
+> Studierende lesen einen populärwissenschaftlichen Text. Gruppe A liest ihn viermal, Gruppe B liest ihn einmal und schreibt danach dreimal ohne Vorlage alles auf, was sie noch weiß (ohne Rückmeldung). Wie viel Prozent der Inhalte erinnern die beiden Gruppen **fünf Minuten** später und wie viel **eine Woche** später? Geben Sie Ihre Schätzung unter [https://bab.si/biwi-merk-2627](https://bab.si/biwi-merk-2627) ab.
+
+## Studie zum Testungseffekt ✨ {.scrollable}
+### Der Versuchsaufbau
+
+* **Stichprobe:** Roediger und Karpicke [-@roediger2006] untersuchten in Experiment 2 180 Studierende, zufällig verteilt auf drei Lernbedingungen und zwei Behaltensintervalle (je 30 Personen)
+* **Lernbedingungen:** Ein Prosatext wurde in vier Lernphasen bearbeitet:
+    * *SSSS:* viermal lesen (*study*)
+    * *SSST:* dreimal lesen, einmal frei abrufen (*test*)
+    * *STTT:* einmal lesen, dreimal frei abrufen
+* **Abhängige Variable:** Anteil erinnerter Sinneinheiten in einem abschließenden Abruftest nach 5 Minuten oder nach einer Woche; außerdem schätzten die Studierenden ein, wie gut sie den Text in einer Woche erinnern würden
+
+### Die Ergebnisse
+
+```{typst}
+//| label: fig-testungseffekt
+//| cap: "Erinnerte Sinneinheiten nach Lernbedingung und Behaltensintervall (Roediger & Karpicke, 2006, Exp. 2)"
+#set page(width: auto, height: auto, margin: 6pt, fill: rgb("#F2F4F4"))
+#set text(font: ("Arial", "Liberation Sans"), size: 11pt, fill: rgb("#32414B"), lang: "de")
+
+#let rot = rgb("#A51E37")
+#let gold = rgb("#B4A069")
+#let anthrazit = rgb("#32414B")
+#let k = 0.5pt
+
+#let at(x, y, body) = place(top + left, dx: x * k, dy: y * k, body)
+
+#let x0 = 110
+#let y0 = 20
+#let W = 620
+#let H = 440
+#let py(v) = y0 + H * (1 - v / 100)
+#let xa = x0 + 140
+#let xb = x0 + W - 200
+
+#let serien = (
+  ("SSSS: 4× lesen", 83, 40, anthrazit),
+  ("SSST: 3× lesen, 1× abrufen", 78, 56, gold),
+  ("STTT: 1× lesen, 3× abrufen", 71, 61, rot),
+)
+
+#box(width: (x0 + W + 260) * k, height: (y0 + H + 90) * k)[
+  // Raster
+  #for v in range(0, 101, step: 20) {
+    at(x0, py(v), line(length: (xb - x0 + 60) * k, stroke: 0.5pt + rgb("#C9CFD3")))
+    at(x0 - 70, py(v) - 11, box(width: 60 * k, align(right, text(size: 9pt)[#v %])))
+  }
+  #at(0, y0 + H / 2 - 150, rotate(-90deg, reflow: true, text(size: 10pt)[Erinnerte Sinneinheiten]))
+  #at(xa - 80, y0 + H + 14, box(width: 160 * k, align(center, text(size: 10pt)[nach 5 Minuten])))
+  #at(xb - 80, y0 + H + 14, box(width: 160 * k, align(center, text(size: 10pt)[nach 1 Woche])))
+
+  #for (name, a, b, col) in serien {
+    at(0, 0, line(start: (xa * k, py(a) * k), end: (xb * k, py(b) * k), stroke: 2pt + col))
+    at(xa - 9, py(a) - 9, circle(radius: 9 * k, fill: col, stroke: none))
+    at(xb - 9, py(b) - 9, circle(radius: 9 * k, fill: col, stroke: none))
+    at(xa - 80, py(a) - 11, box(width: 60 * k, align(right, text(size: 9.5pt, weight: "bold", fill: col)[#a %])))
+    at(xb + 20, py(b) - 11, box(width: 440 * k, align(left, text(size: 9.5pt, fill: col)[*#b %* #h(4pt) #name])))
+  }
+]
+```
+
+* Nach **5 Minuten** liegt wiederholtes Lesen vorn (83 % vs. 71 %), nach **einer Woche** kehrt sich das Muster um (40 % vs. 61 %)
+* Die SSSS-Gruppe las den Text im Schnitt 14,2-mal, schätzte ihr künftiges Erinnern aber **am höchsten** ein: Wiederholtes Lesen erzeugt ein trügerisches Gefühl des Könnens
+* Experiment 1 (*N* = 120) zeigte dasselbe Muster für einmaliges Testen vs. erneutes Lesen (nach einer Woche 56 % vs. 42 %)
+
+### Einordnung
+* **Interne Validität:** hoch durch {{< glossary "Randomisierung" >}} und standardisierte Bedingungen
+* **Externe Validität:** eingeschränkt ({{< glossary "Laborstudien" display="Laborstudie" >}}, Studierende, kurze Prosatexte). Der Testungseffekt gilt aber als einer der am besten replizierten Befunde der Lernpsychologie, auch mit anderen Materialien und in Feldstudien [@dunlosky2013]
+
+:::{.footer}
+:::
+
+## Lerntechniken im Vergleich ✨ {.scrollable}
+
+Dunlosky et al. [-@dunlosky2013] bewerteten zehn verbreitete Lerntechniken danach, ob ihr Nutzen über Lernbedingungen, Lernendenmerkmale, Materialien und Testformen hinweg verallgemeinerbar ist:
+
+::: {style="font-size: 85%;"}
+| Lerntechnik | Kurzbeschreibung | Nützlichkeit |
+|:------------|:-----------------|:-------------|
+| Abrufübungen (*practice testing*) | sich selbst testen, z.B. mit Karteikarten oder Übungsaufgaben | **hoch** |
+| Verteiltes Lernen (*distributed practice*) | Lernzeit über mehrere Sitzungen verteilen statt »pauken« | **hoch** |
+| Elaboratives Fragen | sich fragen, *warum* ein Sachverhalt zutrifft | mittel |
+| Selbsterklären | sich erklären, wie Neues mit Bekanntem zusammenhängt | mittel |
+| Verschachteltes Üben (*interleaved practice*) | unterschiedliche Aufgabentypen gemischt üben | mittel |
+| Zusammenfassen | Kernaussagen eines Textes zusammenfassen | gering |
+| Markieren / Unterstreichen | wichtige Textstellen hervorheben | gering |
+| Schlüsselwortmethode | Eselsbrücken über bildhafte Schlüsselwörter | gering |
+| Bildhafte Vorstellungen | sich Textinhalte bildlich vorstellen | gering |
+| Wiederholtes Lesen | einen Text erneut lesen | gering |
+:::
+
+> Vergleichen Sie mit Ihren Antworten aus der Vorwissensaktivierung: Welche Ihrer Lernstrategien schneiden gut ab, welche eher nicht?
+
+* »Gering« heißt nicht nutzlos, sondern: Der Nutzen ist nur unter bestimmten Bedingungen belegt oder die Befundlage ist dünn
+
+:::{.footer}
+:::
+
+# Mythen über das Lernen
+
+## Mythos 1: Lernstile ✨ {.scrollable}
+
+* **Verbreitete Annahme:** Menschen haben unterschiedliche Lernstile (z.B. visuell, auditiv, kinästhetisch) und lernen besser, wenn der Unterricht zu ihrem Lernstil passt (*meshing*-Hypothese)
+* **Was wäre nötig, um das zu belegen?** Ein Experiment, in dem Lernende mit unterschiedlichen Lernstilen zufällig unterschiedlichen Unterrichtsformen zugewiesen werden und sich eine **gekreuzte Interaktion** zeigt: »Visuelle« lernen mit visueller Darbietung besser, »Auditive« mit auditiver
+* **Befundlage:** Pashler et al. [-@pashler2008] fanden kaum Studien mit einem solchen Design, und die vorhandenen stützten die Hypothese nicht. Es gibt daher keine ausreichende Grundlage, Lernstildiagnostik in die schulische Praxis zu übernehmen
+* **Passend zur Intelligenzforschung:** Lernende unterscheiden sich vor allem in Lerngeschwindigkeit, Verarbeitungstiefe und Fehlerzahl, nicht in prinzipiell verschiedenen Lernwegen. Die Vorstellung von Lerntypen ist wissenschaftlich nicht zu rechtfertigen [@stern2021]
+* **Aber:** Dass Menschen Präferenzen haben, bestreitet niemand. Und es ist sinnvoll, Inhalte so darzustellen, wie es *der Inhalt* nahelegt (z.B. Geografie mit Karten)
+
+:::{.footer}
+:::
+
+## Mythos 2 und 3: Hirnforschung und Lernfenster ✨ {.scrollable}
+
+* **»Unterricht muss hirngerecht sein«:** Lernen hängt natürlich vom Gehirn ab. Ob und wie stark Amygdala, Hippocampus oder Großhirnrinde beteiligt sind, ist für die Gestaltung von Unterricht aber irrelevant [@stern2021]
+    * Konstrukte wie Arbeitsgedächtnis, prozedurales oder konzeptuelles Wissen haben neuronale Korrelate. Wissenschaftlich gerechtfertigt sind sie aber durch ihre **Vorhersagekraft** für Lernen, nicht durch ihre hirnphysiologische Grundlage
+    * Neurowissenschaftliche Erkenntnisse können den kognitionspsychologischen Zugang ergänzen, aber nicht ersetzen
+* **»Was Hänschen nicht lernt ...«:** Für schulisches Lernen gibt es keine besonders günstigen altersspezifischen Zeitfenster
+    * Lernschwierigkeiten können auf noch nicht ausgereifte Frontalhirnfunktionen *oder* auf fehlendes bzw. interferierendes Vorwissen zurückgehen; beides schließt sich nicht aus
+    * Entscheidend ist für Lernende jeden Alters, dass Lehrkräfte sich ein möglichst zutreffendes Bild von deren **Vorwissen** machen
+
+> Warum halten sich solche Annahmen Ihrer Meinung nach so hartnäckig, auch unter Lehrkräften?
+
+:::{.footer}
+:::
+
+## Was heißt das für den Unterricht? {.scrollable}
+### Zusammenfassung nach Stern [-@stern2021]
+
+* **Erklärt ist noch nicht gelernt:** Neue Information mit Vorwissen zu verbinden, muss jede Schülerin und jeder Schüler selbst aktiv vollziehen
+* Anspruchsvolles Lernen gelingt nur, wenn ausreichendes Vorwissen vorhanden und verfügbar ist
+* Ist Vorwissen falsch oder lückenhaft, müssen **Fehlvorstellungen thematisiert** werden; sonst unterrichtet man über die Köpfe hinweg
+* Die Methode muss zur Wissensart passen:
+    * **Chunking und Prozeduralisierung** brauchen intensives, wiederholtes Üben
+    * **Deklaratives Wissen** lässt sich gut durch direkte Instruktion aufbauen, kombiniert mit kognitiv aktivierenden Methoden
+    * **Konzeptwandel** braucht durchdachtes kooperatives Lernen oder Techniken wie Selbsterklärungen, metakognitive Fragen und kontrastierende Fälle
+* Lehrkräfte können Intelligenz kurzfristig nicht gezielt fördern, aber sie haben direkten Einfluss darauf, wie gut **Intelligenz in Wissen investiert** wird
+
+:::{.footer}
+:::
+
+## Und was heißt das für diese Vorlesung? {.center}
+* Das **Warm-Up** zu Beginn jedes Teils und die [Übungsaufgaben {{< iconify iconamoon:link-external-bold >}}](../uebungsaufgaben.qmd) sind **Abrufübungen**, verteilt über das Semester
+* Sie fühlen sich anstrengender an als erneutes Lesen der Folien, genau das ist aber ein Teil ihrer Wirkung
+* Dass Abrufübungen, Lernziele und Klausur aufeinander abgestimmt sind, ist eine Umsetzung von {{< glossary "Constructive alignment" >}} [@biggs1996]
+
+## Literatur {.center}
+:::{.footer}
+:::
