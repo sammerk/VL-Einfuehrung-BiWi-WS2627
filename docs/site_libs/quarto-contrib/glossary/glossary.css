@@ -51,6 +51,46 @@ button.glossary {
   border-color: #32414B transparent transparent transparent;
 }
 
+/* Reveal.js: schwebende Sprechblase (siehe glossary.js) */
+.glossary-js .glossary .def,
+.glossary-js .glossary:active .def {
+  display: none !important;
+}
+.reveal .slides > .glossary-tip {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  box-sizing: border-box;
+  width: max-content;
+  overflow-y: auto;
+  background-color: #32414B;
+  color: white;
+  padding: 10px 12px;
+  border-radius: 6px;
+  line-height: 1.4;
+  font-style: italic;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  pointer-events: auto;
+}
+.reveal .slides > .glossary-tip::after {
+  content: " ";
+  position: absolute;
+  top: 100%;
+  left: var(--glossary-arrow-x, 50%);
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #32414B transparent transparent transparent;
+}
+.reveal .slides > .glossary-tip.below::after {
+  top: auto;
+  bottom: 100%;
+  border-color: transparent transparent #32414B transparent;
+}
+
 /* glossary table styles */
 .glossary_table td {
   vertical-align: top;

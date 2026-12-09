@@ -10,7 +10,8 @@ local function addHTMLDeps()
   -- add the HTML requirements for the library used
     quarto.doc.add_html_dependency({
     name = 'glossary',
-    stylesheets = {'glossary.css'}
+    stylesheets = {'glossary.css'},
+    scripts = {'glossary.js'}
   })
 end
 

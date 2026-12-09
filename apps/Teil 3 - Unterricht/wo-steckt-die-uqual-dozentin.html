@@ -46,6 +46,21 @@ th:first-child,td:first-child{text-align:left}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .btns button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .btns button.on{background:var(--s1);color:#fff;border-color:var(--s1)}
+
+/* --- Kursergebnisse aus dem Google Sheet --- */
+.kbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 10px}
+.kbar label{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:.9rem}
+.kbar select,.kbar input[type=date]{font:inherit;font-size:.9rem;padding:4px 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.kbar button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.kbar button.pri{background:#A51E37;border-color:#A51E37;color:#fff}
+#kstatus{font-size:.85rem;color:var(--mute);margin-left:auto}
+#kstatus.err{color:#C8503C;font-weight:700}
+#kurs h2{font-size:1.05rem;margin:0 0 6px;color:var(--ink)}
+#ksum{color:var(--ink);max-width:none;font-size:.95rem}
+.kdemo{display:none;background:#D29600;color:#fff;font-weight:700;padding:2px 8px;border-radius:4px;font-size:.8rem}
+body.kdemo-on .kdemo{display:inline-block}
+.kempty{color:var(--mute);text-align:center;padding:24px 8px}
+#kviz .grid4 svg text{font-size:17px}
 </style>
 </head>
 <body>
@@ -75,6 +90,29 @@ th:first-child,td:first-child{text-align:left}
 </div>
 
 
+
+<div class="panel" id="kurs">
+  <h2>Einschätzungen des Kurses <span class="kdemo">Beispieldaten</span></h2>
+  <div class="kbar">
+    <label>Zeitraum
+      <select id="krange">
+        <option value="today" selected>heute</option>
+        <option value="day">bestimmter Tag</option>
+        <option value="7d">letzte 7 Tage</option>
+        <option value="all">alle</option>
+      </select>
+    </label>
+    <input type="date" id="kday" aria-label="Tag auswählen" hidden>
+    <label><input type="checkbox" id="kauto" checked> alle 10 s aktualisieren</label>
+    <button type="button" id="kreload" class="pri">Aktualisieren</button>
+    <button type="button" id="ktomean">Regler auf Kursmittel setzen</button>
+    <button type="button" id="kdemo">Beispieldaten</button>
+    <span id="kstatus" aria-live="polite">Lade Daten …</span>
+  </div>
+  <p id="ksum"></p>
+  <div id="kviz"></div>
+  <div class="legend"><span><i style="background:var(--s2)"></i>Einschätzung einer Person</span><span><i style="background:var(--ink)"></i>Kursmittel</span><span><i style="background:var(--primary);border-radius:0;transform:rotate(45deg)"></i>Studie (Fauth et al., 2020)</span></div>
+</div>
 </main>
 <script>
 (function(){
@@ -149,6 +187,147 @@ $("apply").addEventListener("click",function(){$("pc").value=STUDIE.pc;$("pt").v
 $("zero").addEventListener("click",function(){$("pc").value=0;$("pt").value=0;shown=false;draw()});
 window.addEventListener("resize",draw);
 draw();
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var STUDIE={gleich:0.82,neu:0.40};
+function pairs(d){return d.map(function(r){return{g:KURS.num(r.r_gleiche_lehrkraft),n:KURS.num(r.r_neue_lehrkraft)}}).filter(function(p){return isFinite(p.g)&&isFinite(p.n)})}
+window.renderKurs=function(d,demo){
+  var F=KURS.fmt,viz=document.getElementById("kviz"),P=pairs(d);
+  if(!P.length){viz.innerHTML='<div class="kempty">Keine Einschätzungen im gewählten Zeitraum.</div>';document.getElementById("ksum").textContent="";return}
+  var mg=KURS.mean(P.map(function(p){return p.g})),mn=KURS.mean(P.map(function(p){return p.n}));
+  // Streudiagramm: x = r neue Lehrkraft, y = r gleiche Lehrkraft
+  var W=400,H=400,L=46,R=12,T=12,B=44,s="";
+  function x(v){return L+(W-L-R)*Math.max(0,Math.min(1,v))}
+  function y(v){return T+(H-T-B)*(1-Math.max(0,Math.min(1,v)))}
+  for(var t=0;t<=10;t+=2){var v=t/10;
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+F(v,1)+'</text>';
+    s+='<line y1="'+T+'" y2="'+(H-B)+'" x1="'+x(v)+'" x2="'+x(v)+'" stroke="var(--line)"/><text x="'+x(v)+'" y="'+(H-B+16)+'" text-anchor="middle">'+F(v,1)+'</text>'}
+  s+='<line x1="'+x(0)+'" y1="'+y(0)+'" x2="'+x(1)+'" y2="'+y(1)+'" stroke="var(--mute)" stroke-dasharray="4 4" stroke-width="1.5"/>';
+  s+='<text x="'+(x(0.62))+'" y="'+(y(0.62)+18)+'" style="font-size:11px" transform="rotate(-45 '+x(0.62)+' '+(y(0.62)+18)+')">Lehrkraft spielt keine Rolle</text>';
+  // Überlagerungen sichtbar machen: leicht versetzen bei identischen Werten
+  var seen={};
+  P.forEach(function(p){var key=p.n.toFixed(2)+"|"+p.g.toFixed(2),k=seen[key]=(seen[key]||0)+1,off=(k-1)*3;
+    s+='<circle cx="'+(x(p.n)+off).toFixed(1)+'" cy="'+(y(p.g)-off).toFixed(1)+'" r="5" fill="var(--s2)" fill-opacity=".55"/>'});
+  s+='<circle cx="'+x(mn)+'" cy="'+y(mg)+'" r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>';
+  s+='<text x="'+(x(mn)+12)+'" y="'+(y(mg)+4)+'" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px">Kurs</text>';
+  var sx=x(STUDIE.neu),sy=y(STUDIE.gleich);
+  s+='<rect x="'+(sx-7)+'" y="'+(sy-7)+'" width="14" height="14" fill="var(--primary)" stroke="var(--bg)" stroke-width="2" transform="rotate(45 '+sx+' '+sy+')"/>';
+  s+='<text x="'+(sx+12)+'" y="'+(sy+4)+'" style="font-weight:700;fill:var(--primary);paint-order:stroke;stroke:var(--card);stroke-width:4px">Studie</text>';
+  s+='<text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" text-anchor="middle">r bei neuer Lehrkraft (= Klassenanteil)</text>';
+  s+='<text transform="translate(13 '+((T+H-B)/2)+') rotate(-90)" text-anchor="middle">r bei gleicher Lehrkraft</text>';
+  // Varianzzerlegung: Kurs vs. Studie
+  function parts(g,n){var c=Math.max(0,n),te=Math.max(0,g-n);return[c,te,Math.max(0,1-c-te)]}
+  var rowsB=[["Kurs (Mittel)",parts(mg,mn)],["Studie",parts(STUDIE.gleich,STUDIE.neu)]];
+  var lt=P.map(function(p){return Math.max(0,p.g-p.n)}),ltM=KURS.mean(lt);
+  var b='<p class="pt" style="margin-top:4px">Implizite Varianzanteile</p>';
+  rowsB.forEach(function(rw){
+    b+='<div style="font-size:.85rem;color:var(--ink);margin-top:10px;font-weight:700">'+rw[0]+'</div><div class="bar" style="margin-top:4px">';
+    [["Klasse","var(--s1)","#fff"],["Lehrkraft","var(--s2)","var(--bg)"],["Rest","var(--pers)","#fff"]].forEach(function(c,i){var p=rw[1][i]*100;b+='<div style="width:'+p.toFixed(1)+'%;background:'+c[1]+';color:'+c[2]+'" title="'+c[0]+' '+Math.round(p)+' %">'+(p>=12?c[0]+' '+Math.round(p)+' %':(p>=6?Math.round(p)+' %':''))+'</div>'});
+    b+='</div>';
+  });
+  // Verteilung des eingeschätzten Lehrkraftanteils
+  var WW=400,HH=150,LL=24,RR=26,y0=HH-28,h="";function hx(v){return LL+(WW-LL-RR)*v}
+  h+='<line x1="'+LL+'" x2="'+(WW-RR)+'" y1="'+y0+'" y2="'+y0+'" stroke="var(--mute)"/>';
+  for(var q=0;q<=10;q+=2)h+='<text x="'+hx(q/10)+'" y="'+(y0+16)+'" text-anchor="middle">'+(q*10)+' %</text>';
+  var bins={};lt.forEach(function(v){var bb=Math.round(v*20);bins[bb]=(bins[bb]||0)+1});
+  var maxc=Math.max.apply(null,Object.keys(bins).map(function(k){return bins[k]}).concat([1])),rr=Math.max(2,Math.min(5,(y0-20)/(maxc*2.1)));
+  Object.keys(bins).forEach(function(k){for(var i=0;i<bins[k];i++)h+='<circle cx="'+hx(k/20).toFixed(1)+'" cy="'+(y0-rr-1-i*rr*2.1).toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="var(--s2)" fill-opacity=".8"/>'});
+  var st=STUDIE.gleich-STUDIE.neu;
+  h+='<line x1="'+hx(st)+'" x2="'+hx(st)+'" y1="10" y2="'+y0+'" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(hx(st)+5)+'" y="20" style="font-weight:700;fill:var(--primary)">Studie '+Math.round(st*100)+' %</text>';
+  b+='<p class="pt" style="margin-top:16px">Eingeschätzter Lehrkraftanteil pro Person</p><svg viewBox="0 0 400 '+HH+'" role="img" aria-label="Verteilung des eingeschätzten Lehrkraftanteils">'+h+'</svg>';
+  viz.innerHTML='<div class="two"><div><p class="pt">Einschätzungen der beiden Korrelationen</p><svg viewBox="0 0 400 400" role="img" aria-label="Einschätzungen des Kurses">'+s+'</svg></div><div>'+b+'</div></div>';
+  var N=P.length,under=lt.filter(function(v){return v<st-0.05}).length;
+  var txt='<strong>'+N+' Einschätzung'+(N===1?'':'en')+'</strong> (letzte pro Person). Im Mittel erwartet der Kurs r = '+F(mg)+' bei gleicher und r = '+F(mn)+' bei neuer Lehrkraft (Studie: '+F(STUDIE.gleich)+' bzw. '+F(STUDIE.neu)+'). ';
+  txt+='Daraus ergibt sich ein Lehrkraftanteil von '+Math.round(ltM*100)+' % (Studie: '+Math.round(st*100)+' %); '+under+' von '+N+' Personen '+(under===1?'schätzt':'schätzen')+' den Anteil der Lehrkraft deutlich geringer ein als die Studie.';
+  document.getElementById("ksum").innerHTML=txt;
+};
+window.kursToMean=function(d){
+  var P=pairs(d);if(!P.length)return;
+  var mg=KURS.mean(P.map(function(p){return p.g})),mn=KURS.mean(P.map(function(p){return p.n}));
+  var pc=Math.round(Math.max(0,Math.min(1,mn))*100),pt=Math.round(Math.max(0,Math.min(1,mg-mn))*100);if(pc+pt>100)pt=100-pc;
+  var a=document.getElementById("pc"),b=document.getElementById("pt");a.value=pc;b.value=pt;b.dispatchEvent(new Event("input"));
+};
+window.kursDemoRows=function(app){
+  function rn(){var u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+  var out=[],now=Date.now();
+  for(var i=0;i<35;i++){var n=Math.max(0,Math.min(1,Math.round((0.3+rn()*0.15)*100)/100)),g=Math.max(n,Math.min(1,Math.round((n+0.3+rn()*0.15)*100)/100));
+    out.push({app:app,id:"demo-"+i,timestamp:new Date(now-Math.random()*1800e3).toISOString(),r_gleiche_lehrkraft:g,r_neue_lehrkraft:n})}
+  return out;
+};
+})();
+</script>
+
+<script>
+/* Kursergebnisse: lädt die abgeschickten Einschätzungen aus dem öffentlichen Google Sheet
+   (Google-Visualization-Schnittstelle als JSONP, funktioniert auch beim lokalen Öffnen). */
+(function(){
+"use strict";
+var SHEET_ID="1Gk6aRTdfF_KftuLhukly7VUd7gwxOdejypDEe_2CWsU";
+var SHEET_NAME="wo-steckt-die-uqual",APP="wo-steckt-die-uqual",REFRESH_MS=10000;
+var $=function(id){return document.getElementById(id)};
+var rows=[],demo=false,loading=false,timer=0;
+var K=window.KURS={};
+K.fmt=function(x,d){return isFinite(x)?x.toFixed(d===undefined?2:d).replace(".",",").replace("-","−"):"–"};
+K.mean=function(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:NaN};
+K.sd=function(a){if(a.length<2)return NaN;var m=K.mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1))};
+function setStatus(t,err){var el=$("kstatus");el.textContent=t;el.classList.toggle("err",!!err)}
+function load(){
+  if(demo||loading)return;loading=true;
+  var cb="gvizcb_"+Date.now(),s=document.createElement("script"),done=false;
+  var to=setTimeout(function(){finish("Zeitüberschreitung beim Laden.")},15000);
+  function finish(err){if(done)return;done=true;loading=false;clearTimeout(to);try{delete window[cb]}catch(e){window[cb]=undefined}if(s.parentNode)s.parentNode.removeChild(s);if(err)setStatus(err,true)}
+  window[cb]=function(resp){
+    if(!resp||resp.status==="error"){finish("Fehler vom Google Sheet: "+((resp&&resp.errors&&resp.errors[0]&&(resp.errors[0].detailed_message||resp.errors[0].message))||"unbekannt"));return}
+    try{rows=parse(resp.table)}catch(e){finish("Daten konnten nicht gelesen werden.");return}
+    finish();setStatus("Stand: "+new Date().toLocaleTimeString("de-DE")+" · "+rows.length+" Zeilen im Sheet",false);render();
+  };
+  s.onerror=function(){finish("Google Sheet nicht erreichbar.")};
+  s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx="+encodeURIComponent("out:json;responseHandler:"+cb)+"&sheet="+encodeURIComponent(SHEET_NAME)+"&headers=1&_="+Date.now();
+  document.head.appendChild(s);
+}
+function parse(t){
+  var labels=t.cols.map(function(c){return(c.label||"").trim()}),start=0;
+  if(labels.every(function(l){return l===""})&&t.rows.length){labels=t.rows[0].c.map(function(c){return c&&c.v!=null?String(c.v).trim():""});start=1}
+  var out=[];for(var i=start;i<t.rows.length;i++){var r={},c=t.rows[i].c;labels.forEach(function(l,j){r[l]=c[j]?c[j].v:null});out.push(r)}
+  return out;
+}
+K.num=function(v){if(v===null||v===undefined||v==="")return NaN;if(typeof v==="number")return v;return parseFloat(String(v).replace(",","."))};
+function localDay(t){var d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function prepare(){
+  var range=$("krange").value,now=Date.now(),today=localDay(now),day=$("kday").value;
+  var sel=rows.filter(function(r){return !r.app||r.app===APP}).map(function(r){var o={};for(var k in r)o[k]=r[k];o._t=new Date(r.timestamp).getTime();o.id=String(r.id||"");return o})
+    .filter(function(r){
+      if(!isFinite(r._t))return range==="all";
+      if(range==="today")return localDay(r._t)===today;
+      if(range==="day")return !day||localDay(r._t)===day;
+      if(range==="7d")return now-r._t<=7*864e5;
+      return true;
+    });
+  sel.sort(function(a,b){return b._t-a._t});
+  var seen={},u=[];sel.forEach(function(r){if(!seen[r.id]){seen[r.id]=1;u.push(r)}});
+  return u;
+}
+function render(){window.renderKurs(prepare(),demo)}
+K.render=render;
+// Tage mit Abgaben als Vorschlag für die Datumsauswahl
+function latestDay(){var t=rows.map(function(r){return new Date(r.timestamp).getTime()}).filter(isFinite);return t.length?localDay(Math.max.apply(null,t)):localDay(Date.now())}
+$("krange").addEventListener("change",function(){var d=$("kday");d.hidden=this.value!=="day";if(!d.hidden&&!d.value)d.value=latestDay();render()});
+$("kday").addEventListener("change",render);
+$("kreload").addEventListener("click",function(){if(demo)$("kdemo").click();else load()});
+$("kdemo").addEventListener("click",function(){
+  demo=!demo;document.body.classList.toggle("kdemo-on",demo);this.textContent=demo?"Echte Daten":"Beispieldaten";
+  if(demo){$("krange").value="all";$("kday").hidden=true;rows=window.kursDemoRows(APP);setStatus("Beispieldaten ("+rows.length+" simulierte Personen)",false);render()}
+  else{rows=[];render();setStatus("Lade Daten …",false);load()}
+});
+$("ktomean").addEventListener("click",function(){window.kursToMean(prepare())});
+function schedule(){clearInterval(timer);if($("kauto").checked)timer=setInterval(load,REFRESH_MS)}
+$("kauto").addEventListener("change",schedule);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!demo)load()});
+render();load();schedule();
 })();
 </script>
 </body>

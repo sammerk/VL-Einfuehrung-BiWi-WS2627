@@ -79,10 +79,10 @@ knitr::knit_engines$set(typst = function(options) {
 ::: {.column width="48%"}
 #### Lernen als Verhaltenssteuerung
 * Konditionierung koppelt zuvor unverbundene Reize und Reaktionen im Gedächtnis, bei Menschen wie Tieren
-* *Klassisch:* Reize steuern das Verhalten (Hinweise auf Gefahren oder Ressourcen)
-* *Operant:* Das Individuum steuert durch sein Verhalten das Auftreten von Reizen
+* *Klassisch:* Reize rufen unwillkürlich Verhalten auf
+* *Operant:* Reize folgen auf Verhalten. Dadurch steuert das Individuum das Auftreten von Reizen
 * Für die Schule relevant, v.a. für **Klassenführung** (vgl. Teil 3)
-* Auch manches Schulwissen lässt sich so erwerben (Einmaleins, Grundwortschatz)
+* Auch manches Schulwissen lässt sich so erwerben
 :::
 
 ::: {.column width="4%"}
@@ -232,8 +232,8 @@ knitr::knit_engines$set(typst = function(options) {
 ## Das 3-Speicher-Modell {.scrollable}
 ### Ultrakurzzeit-, Arbeits- und Langzeitgedächtnis [@atkinson1968; @stern2021]
 
-* **Ultrakurzzeitgedächtnis** (*sensory memory*): nimmt alle eingehenden Sinnesreize auf; artspezifisch (Hunde hören mehr Töne, Menschen sehen differenzierter). Nicht weiterverarbeitete visuelle Information zerfällt nach etwa 250 Millisekunden [@sperling1960]
-* Welche Reize weiterverarbeitet werden, hängt von ihrer **Intensität**, dem **Motivzustand** und den **Emotionen** ab (Gefahrensignale haben Vorrang)
+* **Ultrakurzzeitgedächtnis** (*sensory memory*): nimmt alle eingehenden Sinnesreize auf; artspezifisch (Hunde hören z.B. mehr Töne). Nicht weiterverarbeitete visuelle Information zerfällt nach etwa 250 Millisekunden [@sperling1960]
+* Welche Reize (inzidentell und intentional) weiterverarbeitet werden, hängt von ihrer **Intensität**, dem **Motivzustand** und den **Emotionen** ab (Gefahrensignale haben Vorrang).
 * **{{< glossary "Arbeitsgedächtnis" >}}:** wählt aus, welchen Reizen Aufmerksamkeit geschenkt wird und was ins Langzeitgedächtnis gelangt. Stern nennt es das wichtigste Konstrukt der wissenschaftlichen Psychologie, so zentral wie das Atom für die Chemie
 * **Langzeitgedächtnis:** speichert Erfahrung; ohne es wäre keine überdauernde Veränderung möglich
 * **Angeborene Strukturen:** Das Gehirn ist bei Geburt kein unbeschriebenes Blatt
