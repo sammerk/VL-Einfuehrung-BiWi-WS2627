@@ -529,7 +529,7 @@
     "href": "folien/Teil 4 - Lernen.html#das-3-speicher-modell",
     "title": "Vorlesung: Einführung in das Studium der Bildungswissenschaften",
     "section": "Das 3-Speicher-Modell",
-    "text": "Das 3-Speicher-Modell\nUltrakurzzeit-, Arbeits- und Langzeitgedächtnis (Atkinson & Shiffrin, 1968; Stern, 2021)\n\nUltrakurzzeitgedächtnis (sensory memory): nimmt alle eingehenden Sinnesreize auf; artspezifisch (Hunde hören mehr Töne, Menschen sehen differenzierter). Nicht weiterverarbeitete visuelle Information zerfällt nach etwa 250 Millisekunden (Sperling, 1960)\nWelche Reize weiterverarbeitet werden, hängt von ihrer Intensität, dem Motivzustand und den Emotionen ab (Gefahrensignale haben Vorrang)\nInstanz mit begrenzter Kapazität, die auswählt, welche Informationen verarbeitet werden, Wissen aus dem Langzeitgedächtnis aktiviert, Irrelevantes hemmt und wechselnde Ziele koordiniert. ✨Arbeitsgedächtnis: wählt aus, welchen Reizen Aufmerksamkeit geschenkt wird und was ins Langzeitgedächtnis gelangt. Stern nennt es das wichtigste Konstrukt der wissenschaftlichen Psychologie, so zentral wie das Atom für die Chemie\nLangzeitgedächtnis: speichert Erfahrung; ohne es wäre keine überdauernde Veränderung möglich\nAngeborene Strukturen: Das Gehirn ist bei Geburt kein unbeschriebenes Blatt\n\nFestverdrahtet: durch Erfahrung nicht veränderbar, z.B. die Müller-Lyer-Täuschung, die uns beim räumlichen Sehen hilft\nVorverdrahtet: durch Erfahrung formbar, z.B. Prägung bei Graugänsen (Lorenz)\nKernwissen: Säuglinge achten besonders auf Sprache, kleine Mengen und Objektbewegungen. Darauf baut Lernen, das auf angeborenem Kernwissen aufbaut und deshalb ohne große Anstrengung und ohne formale Instruktion gelingt (z. B. Erwerb der Muttersprache). ✨privilegiertes Lernen auf (Muttersprache, Zählen) ohne gezielte Instruktion\n\nAchtung, Fehlschluss: Dass Kleinkinder so viel beiläufig lernen, heißt nicht, dass ihre Lernfähigkeit allgemein unbegrenzt ist. Kulturtechniken sind evolutionär jung und setzen ein effizientes Arbeitsgedächtnis voraus, das erst in der Adoleszenz voll ausreift"
+    "text": "Das 3-Speicher-Modell\nUltrakurzzeit-, Arbeits- und Langzeitgedächtnis (Atkinson & Shiffrin, 1968; Stern, 2021)\n\nUltrakurzzeitgedächtnis (sensory memory): nimmt alle eingehenden Sinnesreize auf; artspezifisch (Hunde hören z.B. mehr Töne). Nicht weiterverarbeitete visuelle Information zerfällt nach etwa 250 Millisekunden (Sperling, 1960)\nWelche Reize (inzidentell und intentional) weiterverarbeitet werden, hängt von ihrer Intensität, dem Motivzustand und den Emotionen ab (Gefahrensignale haben Vorrang).\nInstanz mit begrenzter Kapazität, die auswählt, welche Informationen verarbeitet werden, Wissen aus dem Langzeitgedächtnis aktiviert, Irrelevantes hemmt und wechselnde Ziele koordiniert. ✨Arbeitsgedächtnis: wählt aus, welchen Reizen Aufmerksamkeit geschenkt wird und was ins Langzeitgedächtnis gelangt. Stern nennt es das wichtigste Konstrukt der wissenschaftlichen Psychologie, so zentral wie das Atom für die Chemie\nLangzeitgedächtnis: speichert Erfahrung; ohne es wäre keine überdauernde Veränderung möglich\nAngeborene Strukturen: Das Gehirn ist bei Geburt kein unbeschriebenes Blatt\n\nFestverdrahtet: durch Erfahrung nicht veränderbar, z.B. die Müller-Lyer-Täuschung, die uns beim räumlichen Sehen hilft\nVorverdrahtet: durch Erfahrung formbar, z.B. Prägung bei Graugänsen (Lorenz)\nKernwissen: Säuglinge achten besonders auf Sprache, kleine Mengen und Objektbewegungen. Darauf baut Lernen, das auf angeborenem Kernwissen aufbaut und deshalb ohne große Anstrengung und ohne formale Instruktion gelingt (z. B. Erwerb der Muttersprache). ✨privilegiertes Lernen auf (Muttersprache, Zählen) ohne gezielte Instruktion\n\nAchtung, Fehlschluss: Dass Kleinkinder so viel beiläufig lernen, heißt nicht, dass ihre Lernfähigkeit allgemein unbegrenzt ist. Kulturtechniken sind evolutionär jung und setzen ein effizientes Arbeitsgedächtnis voraus, das erst in der Adoleszenz voll ausreift"
   },
   {
     "objectID": "folien/Teil 4 - Lernen.html#die-funktionsweise-des-arbeitsgedächtnisses",
@@ -1029,6 +1029,13 @@
     "text": "Teil 3 - Unterricht\n\nWo steckt die Varianz? Schule, Klasse, Schüler:in\n\n\n\nWie hängt Lehrkräftewissen mit Uqual zusammen?\n\n\n\nWo steckt die Uqual?"
   },
   {
+    "objectID": "interaktive-apps.html#teil-4---lernen",
+    "href": "interaktive-apps.html#teil-4---lernen",
+    "title": "Interaktive Apps",
+    "section": "Teil 4 - Lernen",
+    "text": "Teil 4 - Lernen\n\nStroop-Test: Wie gut gelingt das Hemmen?"
+  },
+  {
     "objectID": "folien.html",
     "href": "folien.html",
     "title": "Folien",
@@ -1055,5 +1062,12 @@
     "title": "Folien",
     "section": "Teil 3: Unterrichtsqualität",
     "text": "Teil 3: Unterrichtsqualität\n    Folien in neuem Tab öffnen"
+  },
+  {
+    "objectID": "folien.html#teil-4-lernen",
+    "href": "folien.html#teil-4-lernen",
+    "title": "Folien",
+    "section": "Teil 4: Lernen",
+    "text": "Teil 4: Lernen\n    Folien in neuem Tab öffnen"
   }
 ]

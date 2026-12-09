@@ -25,3 +25,9 @@ title: "Interaktive Apps"
 ### Wo steckt die Uqual?
 
 [![](images/apps/app3.png){width=60%}](apps/Teil%203%20-%20Unterricht/wo-steckt-die-uqual.html){target="_blank"}
+
+## Teil 4 - Lernen
+
+### Stroop-Test: Wie gut gelingt das Hemmen?
+
+[![](images/apps/app7.png){width=60%}](apps/Teil%204%20-%20Lernen/stroop-test.html){target="_blank"}

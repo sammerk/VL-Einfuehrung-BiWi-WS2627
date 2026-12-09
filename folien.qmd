@@ -13,3 +13,7 @@ title: "Folien"
 ## Teil 3: Unterrichtsqualität
 
 {{< revealjs "folien/Teil 3 - Unterricht.html" >}}
+
+## Teil 4: Lernen
+
+{{< revealjs "folien/Teil 4 - Lernen.html" >}}
