@@ -78,7 +78,7 @@ knitr::knit_engines$set(typst = function(options) {
 
 ::: {.column width="48%"}
 #### Lernen als Verhaltenssteuerung
-* Konditionierung koppelt zuvor unverbundene Reize und Reaktionen im Gedächtnis, bei Menschen wie Tieren
+* Konditionierung koppelt bei Tieren (also auch bei Menschen) zuvor unverbundene Reize und Reaktionen im Gedächtnis
 * *Klassisch:* Reize rufen unwillkürlich Verhalten auf
 * *Operant:* Reize folgen auf Verhalten. Dadurch steuert das Individuum das Auftreten von Reizen
 * Für die Schule relevant, v.a. für **Klassenführung** (vgl. Teil 3)
@@ -440,8 +440,7 @@ Mira merkt beim Lesen, dass sie den Abschnitt nicht verstanden hat, und beschlie
     * Welche Rolle Intelligenzunterschiede für **ungleiche Bildungschancen** spielen, ist eine Frage, die auch soziologische Perspektiven erfordert
 
 :::{.footer}
-:::
-
+<!--
 # Psychologische Lerntheorien
 
 ## Psychologische Lerntheorien im Überblick {.scrollable}
@@ -585,7 +584,7 @@ Ordnen Sie die Aussagen jeweils der am besten passenden psychologischen Lerntheo
 | 4. Verhaltensmodelle | Sozialkognitiv |
 | 5. Informationsverarbeitung | Kognitivistisch |
 :::
-
+-->
 
 # Wie lässt sich Lernen unterstützen?
 

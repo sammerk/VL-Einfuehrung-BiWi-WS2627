@@ -2,32 +2,46 @@
 title: "Interaktive Apps"
 ---
 
+Die Apps öffnen sich in einem neuen Tab. In mehreren Apps geben Sie zuerst eine eigene Einschätzung ab. Diese wird anonym gespeichert und in der Vorlesung aufgegriffen.
+
 ## Teil 2 - Professionalität
 
-### Schätzung: Leistungsunterschiede durch Lehrkraftqualität
+::: {.ut-cards}
+::: {.ut-card}
+### [Leistungsunterschiede durch Lehrkraftqualität](apps/Teil%202%20-%20Professionalität/effsize-teacherqual.html){target="_blank"}
+Zwei gleich starke Klassen, eine Lehrkraft am unteren, eine am oberen Ende des Mittelfeldes: Sie stellen ein, welche Ergebnisse Sie in einer gemeinsamen Klassenarbeit erwarten, und schicken Ihre Einschätzung ab.
+:::
 
-[![](images/apps/app5.png){width=60%}](apps/Teil%202%20-%20Professionalität/effsize-teacherqual.html){target="_blank"}
-
-### Teacher Added Value
-
-[![](images/apps/app6.png){width=60%}](apps/Teil%202%20-%20Professionalität/teacher-added-value.html){target="_blank"}
+::: {.ut-card}
+### [Teacher Value-Added](apps/Teil%202%20-%20Professionalität/teacher-added-value.html){target="_blank"}
+Simuliert fünf Klassen mit Vor- und Nachtest. Mit Reglern verändern Sie, wie stark sich Lehrkräfte unterscheiden, und sehen, wie gut sich ihr »Zusatzwert« aus den Daten schätzen lässt.
+:::
+:::
 
 ## Teil 3 - Unterricht
 
-### Wo steckt die Varianz? Schule, Klasse, Schüler:in
+::: {.ut-cards}
+::: {.ut-card}
+### [Wo steckt die Varianz?](apps/Teil%203%20-%20Unterricht/wo-steckt-die-varianz.html){target="_blank"}
+Wie viel der Leistungsunterschiede geht auf Schulen, Klassen und einzelne Schüler:innen zurück? Sie verteilen die Anteile und sehen die entsprechende Punktewolke.
+:::
 
-[![](images/apps/app1.png){width=60%}](apps/Teil%203%20-%20Unterricht/wo-steckt-die-varianz.html){target="_blank"}
+::: {.ut-card}
+### [Lehrkräftewissen und Unterrichtsqualität](apps/Teil%203%20-%20Unterricht/lehrkraeftewissen-uqual-studis.html){target="_blank"}
+Sie schätzen, wie stark das pädagogisch-psychologische Wissen von Lehrkräften mit vier Dimensionen der Unterrichtsqualität zusammenhängt, und vergleichen mit den Befunden von Voss et al. (2022).
+:::
 
-### Wie hängt Lehrkräftewissen mit Uqual zusammen?
-
-[![](images/apps/app4.png){width=60%}](apps/Teil%203%20-%20Unterricht/lehrkraeftewissen-uqual-studis.html){target="_blank"}
-
-### Wo steckt die Uqual?
-
-[![](images/apps/app3.png){width=60%}](apps/Teil%203%20-%20Unterricht/wo-steckt-die-uqual.html){target="_blank"}
+::: {.ut-card}
+### [Wo steckt die Unterrichtsqualität?](apps/Teil%203%20-%20Unterricht/wo-steckt-die-uqual.html){target="_blank"}
+Wie stabil ist die Klassenführung von Klasse 6 zu Klasse 7, wenn die Lehrkraft bleibt oder wechselt? Auf Basis von Fauth et al. (2020) verteilen Sie die Anteile von Lehrkraft, Klasse und Rest und sehen, was daraus für beide Gruppen folgt.
+:::
+:::
 
 ## Teil 4 - Lernen
 
-### Stroop-Test: Wie gut gelingt das Hemmen?
-
-[![](images/apps/app7.png){width=60%}](apps/Teil%204%20-%20Lernen/stroop-test.html){target="_blank"}
+::: {.ut-cards}
+::: {.ut-card}
+### [Stroop-Test: Wie gut gelingt das Hemmen?](apps/Teil%204%20-%20Lernen/stroop-test.html){target="_blank"}
+Nennen Sie die Druckfarbe, nicht das Wort: Als Hörsaal-Demo oder als Selbsttest misst die App, wie viel Zeit das Hemmen kostet, eine der Funktionen des Arbeitsgedächtnisses.
+:::
+:::

@@ -2,7 +2,7 @@
 title: "Glossar"
 ---
 
-Hier finden Sie die Glossareinträge aus den Folien, nach Teilen gegliedert und darin alphabetisch sortiert.
+Hier finden Sie alle Begriffe, die auf den Folien als Pop-up erklärt werden, sowie weitere zentrale Begriffe, die direkt auf den Folien eingeführt werden. Die Einträge sind nach Teilen gegliedert und darin alphabetisch sortiert. Begriffe, die bereits in einem früheren Teil erklärt wurden, sind am Ende eines Teils verlinkt.
 
 ## Teil 1
 
@@ -23,6 +23,9 @@ Wiederholung einer Studie mit denselben Methoden, Materialien und Operationalisi
 
 ### Disziplinär:
 Bezieht sich auf eine akademische oder wissenschaftliche Disziplin (z. B. Psychologie, Soziologie, Erziehungswissenschaft). Disziplinäre Perspektiven bringen jeweils eigene Theorien, Methoden und Fragestellungen mit. ✨
+
+### Emanzipatorische Erkenntnisinteressen:
+Erkenntnisinteressen, die Macht-, Herrschafts- und Ungleichheitsverhältnisse aufdecken und kritisieren wollen, um zur Befreiung (Emanzipation) von ungerechtfertigten Abhängigkeiten beizutragen (nach Habermas). ✨
 
 ### Erziehungswissenschaft:
 Die Wissenschaft, die sich mit Erziehung, Bildung und Lernen befasst. Sie untersucht Ziele, Methoden und Bedingungen von Erziehungs- und Lernprozessen aus historischer, systematischer und praktischer Perspektive. ✨
@@ -81,12 +84,6 @@ Studien, in denen dieselben Personen oder Einheiten zu mehreren Zeitpunkten unte
 ### Matching-Studien:
 Nicht-randomisierte Studien, in denen (z. B.) für jede teilnehmende Person eine »statistische Zwillingsperson« zugeordnet wird, die sich in relevanten Merkmalen (z. B. Alter, Vorwissen) möglichst ähnlich ist. ✨
 
-### Matching-Studien:
-Nicht-randomisierte Studien, in denen (z. B.) für jede teilnehmende Person eine »statistische Zwillingsperson« zugeordnet wird, die sich in relevanten Merkmalen (z. B. Alter, Vorwissen) möglichst ähnlich ist. ✨
-
-### Mediatorvariable (MeV):
-Variable, die den Zusammenhang zwischen einer unabhängigen und einer abhängigen Variable vermittelt. Sie wird durch die unabhängige Variable beeinflusst und beeinflusst ihrerseits die abhängige Variable (z. B. Zeit auf Aufgaben als Weg, wie Klassenführung den Lernerfolg fördert). ✨
-
 ### Metaanalysen:
 Verfahren, das die Ergebnisse mehrerer Studien zu einer Fragestellung quantitativ zusammenfasst, um eine gemeinsame Effektgröße zu schätzen. ✨
 
@@ -120,10 +117,16 @@ Daten, die den Verlauf eines Studiums abbilden — z. B. Studienfachwechsel, Stu
 ### Verblindung:
 Maßnahme, bei der Teilnehmende (Single-Blind) und gegebenenfalls auch Versuchsleitende (Double-Blind) nicht wissen, welcher Bedingung eine Person zugeteilt ist. Sie soll Erwartungseffekte und verzerrte Messungen verringern. ✨
 
+### Verstehende/Praktische Erkenntnisinteressen:
+Erkenntnisinteressen, die darauf zielen, Sinn, Bedeutungen und subjektives Erleben von Handelnden in ihrem jeweiligen Kontext zu verstehen (nach Habermas das »praktische« bzw. hermeneutische Erkenntnisinteresse). ✨
+
 ### Zufallsstichproben:
 Stichproben, bei denen jede Einheit der Grundgesamtheit die gleiche Auswahlwahrscheinlichkeit besitzt (z. B. Losung aus dem Einwohnermelderegister). ✨
 
 ## Teil 2
+
+### Antinomien des Lehrer:innenhandelns:
+Im strukturtheoretischen Ansatz grundlegende, nicht auflösbare Spannungen des Lehrberufs, z. B. Person der Schüler:in versus Anspruch der Sache, Nähe versus Distanz oder Autonomie versus Heteronomie. Professionalität heißt hier, diese Spannungen wahrzunehmen, zu reflektieren und im eigenen Handeln auszubalancieren. ✨
 
 ### Bildungswissenschaftliches Wissen:
 Wissen über Erziehung, Bildung, Lernen und Schule, das aus den Bildungswissenschaften stammt (z. B. Erkenntnisse der Psychologie, Soziologie und Erziehungswissenschaft). ✨
@@ -137,6 +140,9 @@ Bezeichnet Eigenschaften oder Ordnungen, die nicht vorab festgelegt sind, sonder
 ### Epistemische Überzeugungen:
 Überzeugungen von Lehrkräften darüber, was Wissen ist, wie es entsteht und wie es gerechtfertigt wird. ✨
 
+### Expertiseforschung:
+Forschungsansatz, der Expert:innen und Noviz:innen vergleicht (z. B. im Schach, in der Physik oder im Lehrberuf). Expert:innen nehmen Situationen in bedeutungsvollen Mustern (Chunks) und anhand von Tiefenmerkmalen statt Oberflächenmerkmalen wahr. ✨
+
 ### Fachdidaktisches Wissen:
 Wissen über die Vermittlung des Unterrichtsfaches, z. B. typische Fehlkonzepte oder wirksame Lernstrategien. ✨
 
@@ -146,8 +152,11 @@ Wissen über die fachwissenschaftlichen Grundlagen des Unterrichtsfaches. ✨
 ### Gesundheitstyp:
 Lehrkräfte mit hohem Engagement und hoher Widerstandsfähigkeit gegenüber beruflichen Belastungen (nach Schaarschmidt). ✨
 
+### Kompetenztheoretischer Ansatz:
+Ansatz, der Lehrer:innenprofessionalität als Zusammenspiel von Professionswissen, Überzeugungen und Werthaltungen, motivationalen Orientierungen sowie selbstregulativen Fähigkeiten beschreibt und diese Aspekte empirisch misst (z. B. in der COACTIV-Studie). ✨
+
 ### Konklusion:
-Die Schlussfolgerung eines Arguments, die aus den Prämissen folgt. ✨
+Die Schlussfolgerung eines Arguments, die aus den Prämissen abgeleitet wird. ✨
 
 ### Lehr-lerntheoretische Überzeugungen:
 Überzeugungen von Lehrkräften darüber, wie Lehren und Lernen funktionieren. ✨
@@ -156,7 +165,7 @@ Die Schlussfolgerung eines Arguments, die aus den Prämissen folgt. ✨
 Wissen über die Vermittlung von Unterrichtsinhalten und die Gestaltung von Lernprozessen, z. B. zur Motivation einer Klasse oder zum Umgang mit Störungen. Siehe auch [Bildungswissenschaftliches Wissen](#bildungswissenschaftliches-wissen). ✨
 
 ### Prämisse:
-Eine Annahme, aus der in einem Argument eine Konklusion abgeleitet wird. ✨
+Eine Annahme oder Aussage, aus der in einem Argument eine Konklusion (Schlussfolgerung) abgeleitet wird. ✨
 
 ### Profession:
 Aus berufssoziologischer Perspektive ein besonderer, herausgehobener Beruf. Zugleich wird eine Profession als Beruf verstanden, der durch Risiken und Ungewissheit in der Ausübung durch die Professionellen (Berufsinhabenden) gekennzeichnet ist. ✨
@@ -185,6 +194,12 @@ Lehrkräfte mit geringem Engagement und geringer Widerstandsfähigkeit gegenübe
 ### Schontyp:
 Lehrkräfte mit geringem Engagement, aber hoher Widerstandsfähigkeit gegenüber beruflichen Belastungen (nach Schaarschmidt). ✨
 
+### Selbstregulation:
+Angemessenes berufliches Engagement bei gleichzeitiger Distanzierungsfähigkeit und Schonung eigener Ressourcen; nach Schaarschmidt Grundlage der Einteilung in Gesundheitstyp, Schontyp sowie Risikotyp A und B. ✨
+
+### Strukturtheoretischer Ansatz:
+Stark von qualitativ forschenden Soziolog:innen geprägter Ansatz, der Rollenerwartungen und soziale Gefüge des Lehrberufs in den Blick nimmt und Lehrer:innenhandeln als Handeln unter Ungewissheit und in Antinomien beschreibt. ✨
+
 ### Teacher Value-Added:
 Studien, die den Einfluss einzelner Lehrkräfte auf den Lernfortschritt ihrer Schüler:innen schätzen, meist unter Kontrolle des Vorwissens. Sie betrachten den Lehrkrafteffekt als Blackbox und erklären nicht, welche Lehrkraftmerkmale ihn bewirken. ✨
 
@@ -205,8 +220,23 @@ Subjektive Annahmen von Lehrkräften über Wissen, Lehren und Lernen. Zusammen m
 ### Abhängige Variable (AV):
 Die Variable, deren Ausprägung durch andere Variablen erklärt werden soll (z. B. Lernerfolg). ✨
 
+### Academic Learning Time (ALT):
+Nach Berliner der Teil der zugewiesenen Unterrichtszeit, in dem Lernende sich mit Aufgaben befassen, die zu den Zielen und Leistungsmaßen passen, und dabei eine hohe Erfolgsquote erleben. Unterrichtsmerkmale wirken nach Berliner, indem sie die ALT beeinflussen. ✨
+
+### Basisdimensionen der Unterrichtsqualität:
+Drei übergeordnete Merkmale der Tiefenstruktur von Unterricht, die Lernerfolg und Motivation vorhersagen: Klassenführung, kognitive Aktivierung und konstruktive Unterstützung. ✨
+
+### Basismodell:
+Nach Oser und Baeriswyl die notwendige Abfolge innerer Lernschritte (mentaler Operationen) als »Lernskript«, z. B. für Begriffsbildung. Es ist nicht beobachtbar, sondern nur erschließbar; seine Elemente sind weder austauschbar noch weglassbar. ✨
+
+### Choreographie des Lehrens:
+Nach Oser und Baeriswyl die Verbindung von frei wählbarer Sichtstruktur (Methoden, Sozialformen, Medien) und der festgelegten Abfolge eines Basismodells. ✨
+
 ### Didaktik bzw. Curriculum Studies:
 Beschäftigen sich primär mit der Frage, anhand welcher Prinzipien die Auswahl von Unterrichtsinhalten gerechtfertigt erfolgen und wie Unterrichtsabläufe geplant werden können. ✨
+
+### Effektive Lehre:
+Nach Berliner Unterricht, durch den die meisten Lernenden das meiste von dem lernen, was sie lernen sollen. Davon zu unterscheiden ist *gute Lehre*, die sich an Werten und Normen guter Praxis orientiert, unabhängig vom Lernerfolg. ✨
 
 ### Klassenführung:
 Classroom Management: Effektive Störungsprävention durch Allgegenwärtigkeit und Reibungslosigkeit (nach Kounin) sowie die Maximierung der aktiven Lernzeit (*time on task*). ✨
@@ -216,6 +246,12 @@ Anregung zu vertieftem Nachdenken (*higher order thinking*), Anknüpfen an Vorwi
 
 ### Konstruktive Unterstützung:
 Wertschätzende Lehr-Lern-Beziehung, individuelle Hilfestellungen bei Verständnisproblemen und eine förderliche Fehlerkultur (Lernklima). ✨
+
+### Lerngelegenheit (Opportunity to learn):
+Ausmaß, in dem Lernende im Unterricht tatsächlich Gelegenheit erhalten, sich mit den angestrebten Inhalten auseinanderzusetzen. Ziele, Unterricht und Tests müssen dafür aufeinander abgestimmt sein. ✨
+
+### Mediatorvariable (MeV):
+Variable, die den Zusammenhang zwischen einer unabhängigen und einer abhängigen Variable vermittelt. Sie wird durch die unabhängige Variable beeinflusst und beeinflusst ihrerseits die abhängige Variable (z. B. Zeit auf Aufgaben als Weg, wie Klassenführung den Lernerfolg fördert). ✨
 
 ### Methodik:
 Fragen konkreter, beobachtbarer unterrichtlicher Maßnahmen wie Raumgestaltung, Sozialformen, Medien etc. ✨
@@ -237,3 +273,101 @@ Die Variable, von der angenommen wird, dass sie eine andere Variable beeinflusst
 
 ### Unterrichtsqualitätsforschung/Lehr-Lernforschung:
 Befasst sich mit dem Zusammenhang von abstrahierten Unterrichtsmerkmalen (z. B. »kognitive Aktivierung« oder »Reibungslosigkeit«) und Outcomes (z. B. Lernzuwachs, Motivation oder Wohlbefinden). ✨
+
+## Teil 4
+
+### Akkommodation:
+Nach Piaget die Veränderung eines bestehenden Schemas, weil neue Erfahrungen nicht mehr hineinpassen. ✨
+
+### Arbeitsgedächtnis:
+Instanz mit begrenzter Kapazität, die auswählt, welche Informationen verarbeitet werden, Wissen aus dem Langzeitgedächtnis aktiviert, Irrelevantes hemmt und wechselnde Ziele koordiniert. ✨
+
+### Assimilation:
+Nach Piaget das Einpassen neuer Informationen in bestehende Schemata, ohne dass diese verändert werden müssen. ✨
+
+### Deklaratives Wissen:
+Wissen über Fakten und deren Zusammenhänge (»knowing what«), z. B. physikalische Gesetzmäßigkeiten. ✨
+
+### Elaborieren:
+Neue Informationen aktiv mit vorhandenem Wissen verbinden, z. B. durch Beispiele, Vergleiche oder Warum-Fragen. Eine der zentralen Lernaktivitäten nach Renkl. ✨
+
+### Erblichkeit:
+Anteil der Unterschiede (Varianz) in einem Merkmal innerhalb einer Population, der auf genetische Unterschiede zurückgeht. Die Aussage »Intelligenzunterschiede sind zu 50 bis 80 % erblich« bezieht sich nie auf eine einzelne Person und bedeutet nicht, dass Intelligenz unveränderlich ist. ✨
+
+### Hemmen (Inhibition):
+Funktion des Arbeitsgedächtnisses, ablenkende oder unpassende Information bzw. automatisierte Reaktionen zu unterdrücken. Sie lässt sich z. B. mit dem Stroop-Test sichtbar machen. ✨
+
+### Intelligenz:
+Fähigkeit zum schlussfolgernden Denken, die sich gut durch die Effizienz der Arbeitsgedächtnisfunktionen (halten, aktivieren, hemmen, wechseln) erklären lässt. Der IQ beschreibt die Abweichung einer Person von der mittleren Leistung einer Population (Mittelwert 100). ✨
+
+### Kernwissen:
+Angeborene Aufmerksamkeitspräferenzen für Sprache, kleine Mengen und Objektbewegungen, auf denen privilegiertes Lernen (z. B. Muttersprache, Zählen) aufbaut. ✨
+
+### Klassische Konditionierung:
+Lernen durch Kopplung von Reizen: Ein ursprünglich neutraler Reiz löst nach wiederholter Paarung mit einem anderen Reiz unwillkürlich dieselbe Reaktion aus (Pawlow). ✨
+
+### Kognitive Belastung:
+Beanspruchung des begrenzten Arbeitsgedächtnisses beim Lernen (engl. cognitive load). Ist sie zu hoch, etwa durch unklare Darstellungen oder fehlendes Vorwissen, wird der Wissenserwerb beeinträchtigt. ✨
+
+### Kompetenz:
+Funktionales Wissen, das genutzt werden kann, um bestimmte Probleme in bestimmten Situationen zu bearbeiten. Kompetenz ist nicht direkt beobachtbar, sondern wird aus der Performanz erschlossen. ✨
+
+### Konzeptwechsel:
+Umstrukturierung bestehender (oft alltagsnaher) Begriffe und Vorstellungen hin zu fachlich angemessenen Konzepten, z. B. vom »Gewicht als spürbare Schwere« zum physikalischen Massebegriff (engl. conceptual change). ✨
+
+### Langzeitgedächtnis:
+Gedächtnisspeicher, in dem Erfahrung und Wissen überdauernd gespeichert werden; ohne ihn wäre keine überdauernde Veränderung, also kein Lernen möglich. ✨
+
+### Latentes Konstrukt:
+Merkmal, das nicht direkt beobachtet, sondern nur aus beobachtbaren Indikatoren erschlossen werden kann (z. B. Lernen, Intelligenz, Motivation). ✨
+
+### Lernen:
+Nach Stern (2021) überdauernde Veränderung des Verhaltens*potenzials* aufgrund von Erfahrung. Weil Gelerntes sich nicht zwangsläufig im Verhalten zeigt, wird Lernen aus beobachtbarer Leistung (Performanz) erschlossen. ✨
+
+### Lernstile (Meshing-Hypothese):
+Verbreitete Annahme, Menschen lernten besser, wenn der Unterricht zu ihrem Lernstil (z. B. visuell, auditiv, kinästhetisch) passt. Für diese Passungshypothese gibt es keine belastbare empirische Grundlage (Pashler et al., 2008). ✨
+
+### Lernzieltaxonomie:
+Ordnung von Lernzielen nach ihrem kognitiven Anspruch. Die revidierte Taxonomie nach Krathwohl kreuzt kognitive Prozesse (Erinnern, Verstehen, Anwenden, Analysieren, Bewerten, Erschaffen) mit einer Wissensdimension (Fakten-, Konzept-, Prozedur- und metakognitives Wissen). ✨
+
+### Metakognitives Wissen:
+Wissen über das eigene Wissen, Denken und Lernen, z. B. darüber, welche Lernstrategien wann hilfreich sind. ✨
+
+### Modelllernen:
+Lernen durch Beobachtung des Verhaltens anderer Personen (Modelle) und der Konsequenzen dieses Verhaltens; nach Bandura gesteuert durch Aufmerksamkeit, Behalten, Reproduktion und Motivation. ✨
+
+### Operante Konditionierung:
+Lernen durch Konsequenzen: Verhalten wird häufiger, wenn ihm angenehme Konsequenzen folgen oder unangenehme wegfallen (Verstärkung), und seltener, wenn ihm unangenehme Konsequenzen folgen oder angenehme entzogen werden (Bestrafung). ✨
+
+### Performanz:
+Beobachtbare Leistung in Anforderungssituationen (z. B. Antworten, Testaufgaben), aus der Lernen und Kompetenz erschlossen werden. ✨
+
+### Privilegiertes Lernen:
+Lernen, das auf angeborenem Kernwissen aufbaut und deshalb ohne große Anstrengung und ohne formale Instruktion gelingt (z. B. Erwerb der Muttersprache). ✨
+
+### Prozedurales Wissen:
+Wissen darüber, wie man etwas tut (»knowing how«), z. B. ein Experiment durchführen. Es entsteht durch Übung und kann weitgehend automatisiert ablaufen. ✨
+
+### Prozeduralisierung:
+Automatisierung von Handlungsabläufen durch Übung: Viele kleine Schritte rufen sich nacheinander auf, ohne dass das Arbeitsgedächtnis eingreifen muss (z. B. Schreiben, Fahrradfahren). Prozeduralisiertes Wissen lässt sich kaum verbal weitergeben. ✨
+
+### Schema:
+Abstrakte, »skelettartige« Wissensstruktur über typische Situationen oder Problemtypen, die beim Bearbeiten eines konkreten Falls mit dessen Besonderheiten angereichert wird. ✨
+
+### Testungseffekt:
+Befund, dass aktives Abrufen von Gelerntem (z. B. Selbsttests) das langfristige Behalten stärker fördert als wiederholtes Lesen, obwohl Lernende das Wiederlesen subjektiv für wirksamer halten (Roediger & Karpicke, 2006). ✨
+
+### Träges Wissen:
+Wissen, das zwar wiedergegeben, aber nicht zur Lösung von Problemen in passenden Situationen angewandt werden kann. ✨
+
+### Ultrakurzzeitgedächtnis:
+Sensorisches Gedächtnis, das alle eingehenden Sinnesreize kurz aufnimmt. Nicht weiterverarbeitete visuelle Information zerfällt nach etwa 250 Millisekunden (Sperling, 1960). ✨
+
+### Verdichtung (Chunking):
+Zusammenfassen von Einzelinformationen zu größeren Bedeutungseinheiten (Chunks) im Langzeitgedächtnis. Verdichtetes Wissen entlastet das Arbeitsgedächtnis, weil im gleichen Zeitraum mehr aktiviert werden kann. ✨
+
+### Verteiltes Lernen:
+Lernzeit auf mehrere Sitzungen verteilen statt sie zu ballen (»pauken«); nach Dunlosky et al. (2013) eine der Lerntechniken mit hoher Nützlichkeit. ✨
+
+### Zone der nächsten Entwicklung:
+Nach Vygotsky der Bereich von Aufgaben, die Lernende mit Unterstützung, aber noch nicht allein lösen können. Hier gelingt Lernen besonders gut. ✨

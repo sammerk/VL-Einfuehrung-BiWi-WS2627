@@ -103,8 +103,10 @@ local function iframe_helper(file_name, height, width, full_screen_link, class, 
   end
 
   -- Define a template for displaying a full-screen link
+  -- Linktext abhängig vom Typ: eingebettete Folien (revealjs) vs. Webseite (html)
+  local link_text = (type == "slides") and "Folien in neuem Tab öffnen" or "Webpage in neuem Tab öffnen"
   local template_full_screen = [[
-    <p><a href=%q target="_blank">Folien in neuem Tab öffnen</a></p>
+    <p><a href=%q target="_blank">]] .. link_text .. [[</a></p>
   ]]
 
   -- Combine the template with file name and height to generate HTML code
