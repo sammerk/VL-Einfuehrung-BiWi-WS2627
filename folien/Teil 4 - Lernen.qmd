@@ -439,8 +439,9 @@ Mira merkt beim Lesen, dass sie den Abschnitt nicht verstanden hat, und beschlie
     * Intelligenzdiagnostik vor dem zehnten Lebensjahr ist wenig aussagekräftig; seriöse Hochbegabungsdiagnostik findet erst danach statt [@stern2021]
     * Welche Rolle Intelligenzunterschiede für **ungleiche Bildungschancen** spielen, ist eine Frage, die auch soziologische Perspektiven erfordert
 
-:::{.footer}
 <!--
+:::{.footer}
+:::
 # Psychologische Lerntheorien
 
 ## Psychologische Lerntheorien im Überblick {.scrollable}
